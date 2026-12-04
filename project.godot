@@ -14,6 +14,10 @@ config/name="Look At Me (Frostbite Jam)"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SignalBus="*uid://ddjsgobmsqv5c"
+
 [display]
 
 window/size/viewport_width=1920
@@ -24,6 +28,7 @@ window/stretch/aspect="expand"
 [file_customization]
 
 folder_colors={
+"res://Autoloads/": "red",
 "res://Map/": "green",
 "res://Player/": "blue",
 "res://Trenchbroom/": "orange",

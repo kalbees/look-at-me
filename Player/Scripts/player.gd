@@ -10,19 +10,48 @@ class_name Player
 
 @export var head: Node3D
 @export var camera: Camera3D
+@export var ray: RayCast3D
 
 var curr_speed: float = 0.0
+var movement_enabled: bool = true 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	# Set signals
+	SignalBus.toggle_movement.connect(set_movement)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not movement_enabled:
+		return
+	
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		head.rotate_y(-event.relative.x * sensitivity)
 		camera.rotate_x(-event.relative.y * sensitivity)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 
 func _physics_process(delta: float) -> void:
+	# Stop all movement 
+	if not movement_enabled:
+		# On ground, stop all movement
+		velocity.x = 0.0 
+		velocity.z = 0.0 
+		
+		# In air, let player fall to the floor
+		if not is_on_floor():
+			velocity.y -= get_gravity().length() * delta 
+		else: 
+			velocity.y = 0.0
+		
+		move_and_slide()
+		return 
+	
+	# Handle raycast
+	if ray.is_colliding():
+		#var target = ray.get_collider()
+		if Input.is_action_just_pressed("interact"):
+			SignalBus.puzzle_interacted.emit(self)
+	
 	# Handle gravity
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -55,3 +84,11 @@ func _physics_process(delta: float) -> void:
 		velocity.z = horizontal_velocity.z
 	
 	move_and_slide()
+
+# Toggle if movement is available or not 
+func set_movement(enabled: bool) -> void: 
+	movement_enabled = enabled
+	
+	if not enabled:
+		curr_speed = 0
+		velocity = Vector3.ZERO
