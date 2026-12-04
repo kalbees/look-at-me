@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dxm2att7h0bh5"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_yf5fn"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(40, 40)
+
+[node name="Main" type="Node3D" unique_id=1026328884]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=804844606]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=374957170]
+shape = SubResource("WorldBoundaryShape3D_yf5fn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1824125546]
+mesh = SubResource("PlaneMesh_g4v7s")
