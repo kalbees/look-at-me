@@ -1,11 +1,31 @@
 [gd_scene format=3 uid="uid://dxm2att7h0bh5"]
 
+[ext_resource type="PackedScene" uid="uid://r6k666jb8tc" path="res://Player/Scenes/player.tscn" id="1_f2148"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jj1ge"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_f2148"]
+sky_material = SubResource("ProceduralSkyMaterial_jj1ge")
+
+[sub_resource type="Environment" id="Environment_n24lt"]
+background_mode = 2
+sky = SubResource("Sky_f2148")
+
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_yf5fn"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 size = Vector2(40, 40)
 
 [node name="Main" type="Node3D" unique_id=1026328884]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1472403244]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=346001940]
+environment = SubResource("Environment_n24lt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=804844606]
 
@@ -14,3 +34,6 @@ shape = SubResource("WorldBoundaryShape3D_yf5fn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1824125546]
 mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="Player" parent="." unique_id=259282468 instance=ExtResource("1_f2148")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.957584, 0)
