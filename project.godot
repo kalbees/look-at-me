@@ -30,7 +30,6 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://Autoloads/": "red",
 "res://Map/": "green",
-"res://Models/": "pink",
 "res://Player/": "blue",
 "res://Trenchbroom/": "orange",
 "res://UI/": "purple",
