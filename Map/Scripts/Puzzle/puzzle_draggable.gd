@@ -42,7 +42,7 @@ func on_released() -> void:
 	if not is_dragging:
 		return
 	cancel_drag()
-	SignalBus.draggable_dropped.emit()
+	SignalBus.draggable_dropped.emit(self)
 
 func get_intersection() -> Variant:
 	if not is_instance_valid(current_camera):

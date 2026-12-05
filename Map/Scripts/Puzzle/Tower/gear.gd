@@ -1,0 +1,2 @@
+extends PuzzleDraggable
+class_name Gear
