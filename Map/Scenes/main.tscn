@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dxm2att7h0bh5"]
 
 [ext_resource type="PackedScene" uid="uid://r6k666jb8tc" path="res://Player/Scenes/player.tscn" id="1_f2148"]
+[ext_resource type="Script" uid="uid://dktyx1pkqsh7" path="res://Map/Scripts/Puzzle/puzzle_interaction_area.gd" id="2_n24lt"]
+[ext_resource type="Script" uid="uid://dafykuh6r48gg" path="res://Map/Scripts/Puzzle/puzzle_draggable.gd" id="3_ji12d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jj1ge"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -17,6 +19,15 @@ sky = SubResource("Sky_f2148")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 size = Vector2(40, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_57qmd"]
+radius = 1.595
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
 
 [node name="Main" type="Node3D" unique_id=1026328884]
 
@@ -37,3 +48,33 @@ mesh = SubResource("PlaneMesh_g4v7s")
 
 [node name="Player" parent="." unique_id=259282468 instance=ExtResource("1_f2148")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.957584, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=393826413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49638355, 4.4933977)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="PuzzleInteractionArea" type="Area3D" parent="." unique_id=1780056110 node_paths=PackedStringArray("puzzle_camera")]
+script = ExtResource("2_n24lt")
+puzzle_camera = NodePath("Camera3D")
+ray_length = 1000.0
+metadata/_custom_type_script = "uid://dktyx1pkqsh7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PuzzleInteractionArea" unique_id=1009088716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10074127, 1, 4.412454)
+shape = SubResource("SphereShape3D_57qmd")
+
+[node name="Camera3D" type="Camera3D" parent="PuzzleInteractionArea" unique_id=1498503402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4993652, 4.7487655)
+
+[node name="PuzzleDraggable" type="Area3D" parent="PuzzleInteractionArea" unique_id=573102244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("3_ji12d")
+metadata/_custom_type_script = "uid://dafykuh6r48gg"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PuzzleInteractionArea/PuzzleDraggable" unique_id=690412434]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PuzzleInteractionArea/PuzzleDraggable" unique_id=1329548249]
+mesh = SubResource("BoxMesh_yf5fn")
