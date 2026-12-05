@@ -6,10 +6,11 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 
-[node name="Player" type="CharacterBody3D" unique_id=259282468 node_paths=PackedStringArray("head", "camera") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=259282468 node_paths=PackedStringArray("head", "camera", "ray") groups=["player"]]
 script = ExtResource("1_i823h")
 head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
+ray = NodePath("Head/Camera3D/RayCast3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=371406036]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -22,6 +23,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64792657, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1151677814]
 
-[node name="RayCast3D" type="RayCast3D" parent="Head" unique_id=1179197398]
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1179197398]
 target_position = Vector3(0, 0, -2)
 collide_with_areas = true

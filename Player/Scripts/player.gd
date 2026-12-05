@@ -48,10 +48,12 @@ func _physics_process(delta: float) -> void:
 		return 
 	
 	# Handle raycast
-	if ray.is_colliding():
-		#var target = ray.get_collider()
-		if Input.is_action_just_pressed("interact"):
-			SignalBus.puzzle_interacted.emit(self)
+	if Input.is_action_just_pressed("interact"):
+		if ray.is_colliding():
+			var collider = ray.get_collider()
+
+			if collider is PuzzleInteractionArea:
+				collider.interact(self)
 	
 	# Handle gravity
 	if not is_on_floor():
