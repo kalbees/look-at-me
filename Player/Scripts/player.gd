@@ -14,12 +14,17 @@ class_name Player
 
 var curr_speed: float = 0.0
 var movement_enabled: bool = true 
+var in_puzzle: bool = false
+
+var _last_collider = null
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	ray.collide_with_bodies = false
 	
 	# Set signals
 	SignalBus.toggle_movement.connect(set_movement)
+	SignalBus.puzzle_status.connect(set_puzzle_status)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not movement_enabled:
@@ -48,12 +53,24 @@ func _physics_process(delta: float) -> void:
 		return 
 	
 	# Handle raycast
+	var curr_collider = ray.get_collider()
+	if curr_collider != _last_collider:
+		if _last_collider == null and curr_collider != null:
+			if not in_puzzle:
+				SignalBus.can_interact_hover.emit()
+		elif _last_collider != null and curr_collider == null:
+			if not in_puzzle:
+				SignalBus.stop_interact_hover.emit()
+		_last_collider = curr_collider
+	
 	if Input.is_action_just_pressed("interact"):
 		if ray.is_colliding():
 			var collider = ray.get_collider()
 
 			if collider is PuzzleInteractionArea:
 				collider.interact(self)
+				in_puzzle = true 
+				SignalBus.stop_interact_hover.emit()
 	
 	# Handle gravity
 	if not is_on_floor():
@@ -95,3 +112,6 @@ func set_movement(enabled: bool) -> void:
 	if not enabled:
 		curr_speed = 0
 		velocity = Vector3.ZERO
+
+func set_puzzle_status(status: bool) -> void: 
+	in_puzzle = status
