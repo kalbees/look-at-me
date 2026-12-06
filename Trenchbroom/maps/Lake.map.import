@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://b8lbdosntipeg"
+path="res://.godot/imported/Lake.map-d7c83f0b911850579c0ed53d2b93c05d.tres"
+
+[deps]
+
+source_file="res://Trenchbroom/maps/Lake.map"
+dest_files=["res://.godot/imported/Lake.map-d7c83f0b911850579c0ed53d2b93c05d.tres"]
+
+[params]
+

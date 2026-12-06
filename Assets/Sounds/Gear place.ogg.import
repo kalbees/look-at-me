@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://77vieo6xricr"
+path="res://.godot/imported/Gear place.ogg-70a24ba87278fedb668b435a0de3999c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sounds/Gear place.ogg"
+dest_files=["res://.godot/imported/Gear place.ogg-70a24ba87278fedb668b435a0de3999c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
