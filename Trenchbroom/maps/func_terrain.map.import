@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://cajji26v5il87"
+path="res://.godot/imported/func_terrain.map-8da2a888a0bf42dcf48fecf9d629a547.tres"
+
+[deps]
+
+source_file="res://Trenchbroom/maps/func_terrain.map"
+dest_files=["res://.godot/imported/func_terrain.map-8da2a888a0bf42dcf48fecf9d629a547.tres"]
+
+[params]
+
