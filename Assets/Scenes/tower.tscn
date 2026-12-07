@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://66851q2gl65c"]
+
+[ext_resource type="PackedScene" uid="uid://dhkrddqbvsdbx" path="res://Assets/Models/Towers/Tower bad.glb" id="1_lxq4u"]
+[ext_resource type="Script" uid="uid://b13qqjqbni01s" path="res://Map/Scripts/Puzzle/Tower/gear_drop_area.gd" id="2_xpk0s"]
+[ext_resource type="Script" uid="uid://b0lkuvsnh1t7a" path="res://Map/Scripts/Puzzle/Tower/lever.gd" id="3_66hbc"]
+[ext_resource type="Script" uid="uid://b5m4gq4tppr8h" path="res://Map/Scripts/Puzzle/Tower/tower_panel.gd" id="3_pvohj"]
+[ext_resource type="AudioStream" uid="uid://cd4mfp0kstsn" path="res://Assets/Sounds/Gear spin.ogg" id="3_w65rr"]
+[ext_resource type="Script" uid="uid://c7kx5dndd26j1" path="res://Map/Scripts/Puzzle/Tower/gear.gd" id="4_0bdr1"]
+[ext_resource type="AudioStream" uid="uid://77vieo6xricr" path="res://Assets/Sounds/Gear place.ogg" id="5_0bdr1"]
+[ext_resource type="Script" uid="uid://brasmw2gb2k8p" path="res://Map/Scripts/Puzzle/Tower/screw.gd" id="5_7agui"]
+[ext_resource type="Texture2D" uid="uid://pkanrmxivr1u" path="res://Assets/Textures/white_circle.png" id="5_aqrxc"]
+[ext_resource type="Script" uid="uid://bst5bkhv7ekh4" path="res://Map/Scripts/Puzzle/Tower/tower_base.gd" id="5_pvohj"]
+[ext_resource type="AudioStream" uid="uid://ba743xi7gkexf" path="res://Assets/Sounds/Tower.ogg" id="6_03ylo"]
+[ext_resource type="Script" uid="uid://cjue0n23u6hof" path="res://Map/Scripts/Puzzle/Tower/wire.gd" id="7_7agui"]
+[ext_resource type="AudioStream" uid="uid://dtidqhc57fk12" path="res://Assets/Sounds/Switch.ogg" id="7_kxttb"]
+[ext_resource type="AudioStream" uid="uid://csavaanbjitcd" path="res://Assets/Sounds/Panel.ogg" id="9_05h8p"]
+[ext_resource type="AudioStream" uid="uid://cthjjpvc78xyf" path="res://Assets/Sounds/Screw.ogg" id="11_ku1el"]
+[ext_resource type="Script" uid="uid://dn44722yewqgb" path="res://Map/Scripts/Puzzle/Tower/tower_manager.gd" id="13_kxttb"]
+[ext_resource type="AudioStream" uid="uid://d1ox1fuhgugth" path="res://Assets/Sounds/Wire.ogg" id="15_kfuuf"]
+[ext_resource type="ArrayMesh" uid="uid://ca7tdyjqkj0sx" path="res://Assets/Models/Towers/Gear_Gear.res" id="19_d2atk"]
+[ext_resource type="Script" uid="uid://dktyx1pkqsh7" path="res://Map/Scripts/Puzzle/puzzle_interaction_area.gd" id="19_kfuuf"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fcnqv"]
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yf5fn"]
+height = 0.25839844
+radius = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
+size = Vector3(0.15405273, 0.07141113, 0.234375)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.17419434, 0.25061035, 0.25634766)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
+height = 0.1
+radius = 0.01
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(0.015, 0.647, 0.283)
+
+[sub_resource type="Curve" id="Curve_pvohj"]
+_data = [Vector2(0, 0), 0.0, 0.3344481, 0, 0, Vector2(0.2204301, 0.017857194), 0.0, 0.0, 0, 0, Vector2(0.4301075, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_57qmd"]
+curve = SubResource("Curve_pvohj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yf5fn"]
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+scale_curve = SubResource("CurveTexture_57qmd")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_03ylo"]
+transparency = 2
+alpha_scissor_threshold = 0.9
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("5_aqrxc")
+emission_enabled = true
+emission = Color(1, 0.9411765, 0, 1)
+emission_energy_multiplier = 16.0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_03ylo")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3gngh"]
+size = Vector3(2, 6, 2)
+
+[node name="Tower bad" unique_id=426496055 instance=ExtResource("1_lxq4u")]
+
+[node name="GearDropArea" type="Area3D" parent="." index="0" unique_id=1778737802 node_paths=PackedStringArray("starting_gear", "accepted_draggable")]
+collision_layer = 2
+monitorable = false
+script = ExtResource("2_xpk0s")
+starting_gear = NodePath("../Gear/Gear")
+accepted_draggable = NodePath("../Gear2")
+metadata/_custom_type_script = "uid://b13qqjqbni01s"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GearDropArea" index="0" unique_id=1332028309]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.087974265, 1.8401206, -0.026002616)
+shape = SubResource("CylinderShape3D_fcnqv")
+debug_color = Color(0.1031192, 0.64755267, 0, 1)
+
+[node name="Gear" type="Area3D" parent="Gear" parent_id_path=PackedInt32Array(1386799856) index="0" unique_id=390263489 node_paths=PackedStringArray("mesh", "audio_stream")]
+script = ExtResource("4_0bdr1")
+spin = ExtResource("3_w65rr")
+place = ExtResource("5_0bdr1")
+mesh = NodePath("..")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://c7kx5dndd26j1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gear/Gear" index="0" unique_id=1715887797]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_yf5fn")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Gear" parent_id_path=PackedInt32Array(1386799856) index="1" unique_id=489000769]
+stream = ExtResource("3_w65rr")
+
+[node name="Lever" type="Area3D" parent="Lever" parent_id_path=PackedInt32Array(888349120) index="0" unique_id=1546869329 node_paths=PackedStringArray("mesh", "audio_stream")]
+script = ExtResource("3_66hbc")
+mesh = NodePath("..")
+lever = ExtResource("7_kxttb")
+audio_stream = NodePath("AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://b0lkuvsnh1t7a"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lever/Lever" index="0" unique_id=2087841961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007690437, 0.003967285, 0.051757813)
+shape = SubResource("BoxShape3D_57qmd")
+debug_color = Color(0.9098039, 0, 0.73333335, 1)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Lever/Lever" index="1" unique_id=657068141]
+
+[node name="TowerPanel" type="Area3D" parent="Panel" parent_id_path=PackedInt32Array(692348320) index="0" unique_id=1340963632 node_paths=PackedStringArray("mesh", "collision", "audio_stream", "screws")]
+script = ExtResource("3_pvohj")
+mesh = NodePath("..")
+panel = ExtResource("9_05h8p")
+collision = NodePath("CollisionShape3D")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+screws = [NodePath("../../Screw 1/Screw"), NodePath("../../Screw 2/Screw"), NodePath("../../Screw 3/Screw"), NodePath("../../Screw 4/Screw")]
+metadata/_custom_type_script = "uid://b5m4gq4tppr8h"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Panel/TowerPanel" index="0" unique_id=788827357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05999756, -0.10101318, 0.014892584)
+shape = SubResource("BoxShape3D_g4v7s")
+debug_color = Color(0.98805875, 0, 0.301016, 1)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Panel" parent_id_path=PackedInt32Array(692348320) index="1" unique_id=247810063]
+
+[node name="Screw" type="Area3D" parent="Screw 1" parent_id_path=PackedInt32Array(488838288) index="0" unique_id=1673096309 node_paths=PackedStringArray("mesh", "tower_panel", "audio_stream")]
+script = ExtResource("5_7agui")
+mesh = NodePath("..")
+tower_panel = NodePath("../../Panel/TowerPanel")
+screw = ExtResource("11_ku1el")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://brasmw2gb2k8p"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Screw 1/Screw" index="0" unique_id=1350648759]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Screw 1" parent_id_path=PackedInt32Array(488838288) index="1" unique_id=1450368183]
+
+[node name="Screw" type="Area3D" parent="Screw 2" parent_id_path=PackedInt32Array(49067763) index="0" unique_id=1494167375 node_paths=PackedStringArray("mesh", "tower_panel", "audio_stream")]
+script = ExtResource("5_7agui")
+mesh = NodePath("..")
+tower_panel = NodePath("../../Panel/TowerPanel")
+screw = ExtResource("11_ku1el")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://brasmw2gb2k8p"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Screw 2/Screw" index="0" unique_id=34544824]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0038826466, 0, -0.00018476136)
+shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Screw 2" parent_id_path=PackedInt32Array(49067763) index="1" unique_id=1626562858]
+
+[node name="Screw" type="Area3D" parent="Screw 3" parent_id_path=PackedInt32Array(463427518) index="0" unique_id=652886016 node_paths=PackedStringArray("mesh", "tower_panel", "audio_stream")]
+script = ExtResource("5_7agui")
+mesh = NodePath("..")
+tower_panel = NodePath("../../Panel/TowerPanel")
+screw = ExtResource("11_ku1el")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://brasmw2gb2k8p"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Screw 3/Screw" index="0" unique_id=222580465]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0022979137, 0.0024588108, -0.00037485547)
+shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Screw 3" parent_id_path=PackedInt32Array(463427518) index="1" unique_id=1220871921]
+
+[node name="Screw" type="Area3D" parent="Screw 4" parent_id_path=PackedInt32Array(143670879) index="0" unique_id=1652777828 node_paths=PackedStringArray("mesh", "tower_panel", "audio_stream")]
+script = ExtResource("5_7agui")
+mesh = NodePath("..")
+tower_panel = NodePath("../../Panel/TowerPanel")
+screw = ExtResource("11_ku1el")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://brasmw2gb2k8p"
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Screw 4/Screw" index="0" unique_id=165959129]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0014108717, 0.0038073063, -0.00038089417)
+shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Screw 4" parent_id_path=PackedInt32Array(143670879) index="1" unique_id=1769358171]
+
+[node name="Tower" parent="." index="9" unique_id=101318453 node_paths=PackedStringArray("audio_stream")]
+script = ExtResource("5_pvohj")
+tower = ExtResource("6_03ylo")
+audio_stream = NodePath("AudioStreamPlayer3D")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Tower" index="0" unique_id=829470653]
+
+[node name="Wire" type="Area3D" parent="Wire 1" parent_id_path=PackedInt32Array(1677277196) index="0" unique_id=926852329 node_paths=PackedStringArray("broken_wire", "fixed_wire", "audio_stream")]
+script = ExtResource("7_7agui")
+broken_wire = NodePath("../../Wire broken 1")
+fixed_wire = NodePath("..")
+wire = ExtResource("15_kfuuf")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://cjue0n23u6hof"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wire 1/Wire" index="0" unique_id=355638357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003966734, -0.021240234, 0.0023193415)
+shape = SubResource("BoxShape3D_yf5fn")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Wire 1" parent_id_path=PackedInt32Array(1677277196) index="1" unique_id=1147411196]
+
+[node name="Wire" type="Area3D" parent="Wire 2" parent_id_path=PackedInt32Array(1458046230) index="0" unique_id=2285002 node_paths=PackedStringArray("broken_wire", "fixed_wire", "audio_stream")]
+script = ExtResource("7_7agui")
+broken_wire = NodePath("../../Wire broken 2")
+fixed_wire = NodePath("..")
+wire = ExtResource("15_kfuuf")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://cjue0n23u6hof"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wire 2/Wire" index="0" unique_id=1009678498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016309321, -0.021240234, 0.0023193415)
+shape = SubResource("BoxShape3D_yf5fn")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Wire 2" parent_id_path=PackedInt32Array(1458046230) index="1" unique_id=101439994]
+
+[node name="Wire" type="Area3D" parent="Wire 3" parent_id_path=PackedInt32Array(1916429515) index="0" unique_id=1776676880 node_paths=PackedStringArray("broken_wire", "fixed_wire", "audio_stream")]
+script = ExtResource("7_7agui")
+broken_wire = NodePath("../../Wire broken 3")
+fixed_wire = NodePath("..")
+wire = ExtResource("15_kfuuf")
+audio_stream = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://cjue0n23u6hof"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Wire 3/Wire" index="0" unique_id=134883704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003527388, -0.021240234, 0.0023193415)
+shape = SubResource("BoxShape3D_yf5fn")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Wire 3" parent_id_path=PackedInt32Array(1916429515) index="1" unique_id=1253394244]
+
+[node name="Wire broken 1" parent="." index="13" unique_id=23830701]
+visible = false
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Wire broken 1" index="0" unique_id=1612073607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020624846, -0.03968811, 0)
+visible = false
+emitting = false
+amount = 30
+lifetime = 4.31
+explosiveness = 1.0
+randomness = 0.2
+process_material = SubResource("ParticleProcessMaterial_yf5fn")
+draw_pass_1 = SubResource("QuadMesh_g4v7s")
+
+[node name="Wire broken 2" parent="." index="14" unique_id=340584785]
+visible = false
+
+[node name="Wire broken 3" parent="." index="15" unique_id=96237305]
+visible = false
+
+[node name="Camera3D" type="Camera3D" parent="." index="16" unique_id=2030477986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0707457, 0.760828)
+fov = 46.1
+
+[node name="TowerManager" type="Node3D" parent="." index="17" unique_id=555718947 node_paths=PackedStringArray("panel", "lever", "gear", "gear_area", "wires", "screws", "puzzle")]
+script = ExtResource("13_kxttb")
+panel = NodePath("../Panel/TowerPanel")
+lever = NodePath("../Lever/Lever")
+gear = NodePath("../Gear2")
+gear_area = NodePath("../GearDropArea")
+wires = [NodePath("../Wire 1/Wire"), NodePath("../Wire 2/Wire"), NodePath("../Wire 3/Wire")]
+screws = [NodePath("../Screw 1/Screw"), NodePath("../Screw 2/Screw"), NodePath("../Screw 3/Screw"), NodePath("../Screw 4/Screw")]
+puzzle = NodePath("../PuzzleInteractionArea")
+metadata/_custom_type_script = "uid://dn44722yewqgb"
+
+[node name="PuzzleInteractionArea" type="Area3D" parent="." index="18" unique_id=216743199 node_paths=PackedStringArray("puzzle_camera", "collision")]
+script = ExtResource("19_kfuuf")
+puzzle_camera = NodePath("../Camera3D")
+collision = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://dktyx1pkqsh7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PuzzleInteractionArea" index="0" unique_id=1124810402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8620384, 0)
+shape = SubResource("BoxShape3D_3gngh")
+debug_color = Color(0, 0.6431373, 0.30980393, 1)
+
+[node name="Gear2" type="Area3D" parent="." index="19" unique_id=784641303 node_paths=PackedStringArray("mesh", "audio_stream")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34426293, 2.097043, 0.15943016)
+script = ExtResource("4_0bdr1")
+spin = ExtResource("3_w65rr")
+place = ExtResource("5_0bdr1")
+mesh = NodePath("ReplacementGear")
+audio_stream = NodePath("AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://c7kx5dndd26j1"
+
+[node name="ReplacementGear" type="MeshInstance3D" parent="Gear2" index="0" unique_id=858750755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00057572126, -0.0005145073, 0)
+mesh = ExtResource("19_d2atk")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Gear2" index="1" unique_id=37914146]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0.0016736388, 0.010734558, -0.07158059)
+shape = SubResource("CylinderShape3D_fcnqv")
+debug_color = Color(0.1031192, 0.64755267, 0, 1)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Gear2" index="2" unique_id=1904389122]

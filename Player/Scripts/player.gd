@@ -3,7 +3,7 @@ class_name Player
 
 @export var sensitivity: float = 0.005 
 @export var walk_speed: float = 5.0
-@export var run_speed: float = 10.0 
+@export var run_speed: float = 10.0
 @export var acceleration: float = 50.0 
 @export var air_control = 5.0
 @export var air_resistance = 2.0
@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	# Figure out if running or walking 
-	if Input.is_action_just_pressed("run"):
+	if Input.is_action_pressed("run"):
 		curr_speed = run_speed
 	else: 
 		curr_speed = walk_speed

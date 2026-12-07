@@ -3,21 +3,23 @@ class_name PuzzleInteractionArea
 
 @export var puzzle_camera: Camera3D 
 @export var camera_transform: Transform3D
-@export var transition_duration: float 
+@export var collision: CollisionShape3D
+@export var transition_duration: float = 0.5
 @export var ray_length: float = 5.0 
-@export_flags_3d_physics var detection_mask: int = 8
+@export_flags_3d_physics var puzzle_collision_mask: int = 8
 
 var player: Player 
 var player_camera: Camera3D 
 
 var held_object: PuzzleDraggable
 var clicked: bool = false 
-
+var can_interact: bool = true 
 var camera_moving: bool = false 
 var in_puzzle: bool = false 
 
 func _ready() -> void:
 	camera_transform = puzzle_camera.global_transform
+	SignalBus.puzzle_solved.connect(solve_puzzle)
 
 func _input(event: InputEvent) -> void:
 	if not in_puzzle or camera_moving:
@@ -51,8 +53,6 @@ func _physics_process(_delta: float) -> void:
 		if collider is PuzzleInteractable:
 			if not collider.interactable:
 				return
-			if not is_ancestor_of(collider):
-				return
 			if collider is PuzzleDraggable:
 				collider.set_camera(puzzle_camera)
 				collider.on_clicked()
@@ -62,6 +62,13 @@ func _physics_process(_delta: float) -> void:
 				collider.on_clicked()
 
 func interact(interactor: Player) -> void:
+	if not can_interact:
+		SignalBus.already_solved.emit()
+		return
+
+	if in_puzzle or camera_moving: 
+		return 
+	
 	player = interactor 
 	player_camera = player.camera
 	enter_puzzle()
@@ -69,6 +76,9 @@ func interact(interactor: Player) -> void:
 func enter_puzzle() -> void: 
 	if in_puzzle:
 		return
+	
+	# Disable collision from area
+	collision.disabled = true
 	
 	# Start camera position at the player camera
 	puzzle_camera.global_transform = player_camera.global_transform
@@ -88,6 +98,7 @@ func enter_puzzle() -> void:
 	# Start puzzle
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	clicked = not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	SignalBus.puzzle_status.emit(true)
 	in_puzzle = true
 
 func move_to_position(curr_camera, target_pos) -> void: 
@@ -111,20 +122,39 @@ func raycast_mouse() -> Dictionary:
 	query.collide_with_areas = true 
 	query.collide_with_bodies = false 
 	query.exclude = [get_rid()]
+	query.collision_mask = puzzle_collision_mask
+	query.hit_from_inside = true
 	
 	# Get ray intersections 
-	var result = get_world_3d().direct_space_state.intersect_ray(query)
+	var result = get_world_3d().direct_space_state.intersect_ray(query)	
 	return result
 
 func exit_puzzle() -> void: 
+	collision.disabled = false
+	
 	# move_to_position() but backwards (puzzle -> player)
 	await move_to_position(puzzle_camera, player_camera.global_transform)
 	
 	# Return player control 
 	player_camera.make_current()
 	SignalBus.toggle_movement.emit(true)
+	SignalBus.puzzle_status.emit(false)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	in_puzzle = false 
 
 func reset_puzzle() -> void: 
-	return 
+	return
+
+func solve_puzzle(puzzle) -> void:
+	if puzzle != self: 
+		return
+	
+	if not in_puzzle or camera_moving:
+		return
+
+	print("Puzzle receiving signal: ", get_path())
+	print("In puzzle: ", in_puzzle)
+	print("Player camera: ", player_camera)
+
+	can_interact = false
+	exit_puzzle()
