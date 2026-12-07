@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dafykuh6r48gg" path="res://Map/Scripts/Puzzle/puzzle_draggable.gd" id="3_ji12d"]
 [ext_resource type="PackedScene" uid="uid://bfs0dy57i2b8m" path="res://UI/Scenes/main_interface.tscn" id="4_2rnjw"]
 [ext_resource type="PackedScene" uid="uid://66851q2gl65c" path="res://Assets/Scenes/tower.tscn" id="5_mfw1u"]
+[ext_resource type="PackedScene" uid="uid://byltrxd5jrl0x" path="res://UI/Scenes/book.tscn" id="6_c2lda"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jj1ge"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -83,3 +84,5 @@ mesh = SubResource("BoxMesh_yf5fn")
 
 [node name="Tower bad" parent="." unique_id=426496055 instance=ExtResource("5_mfw1u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.712339, 0, 0)
+
+[node name="Book" parent="." unique_id=2068942708 instance=ExtResource("6_c2lda")]

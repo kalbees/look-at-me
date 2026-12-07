@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://byltrxd5jrl0x"]
+
+[ext_resource type="Script" uid="uid://ddvwaiywsh20g" path="res://UI/Scripts/book.gd" id="1_ijp41"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+
+[node name="Book" type="Control" unique_id=2068942708]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ijp41")
+
+[node name="Panel" type="Panel" parent="." unique_id=1701172318]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
