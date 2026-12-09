@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c5nfmrrnp15ww"
+path="res://.godot/imported/The Lake 4.wav-b8650460b8ad94fbc4accf0f89792a4f.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/Somni Lines/The lake/The Lake 4.wav"
+dest_files=["res://.godot/imported/The Lake 4.wav-b8650460b8ad94fbc4accf0f89792a4f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

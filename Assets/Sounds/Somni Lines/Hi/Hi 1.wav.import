@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cojxacwkyxi5d"
+path="res://.godot/imported/Hi 1.wav-1cffe8d25ae669ca3810818d63b6721f.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/Somni Lines/Hi/Hi 1.wav"
+dest_files=["res://.godot/imported/Hi 1.wav-1cffe8d25ae669ca3810818d63b6721f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
