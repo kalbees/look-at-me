@@ -1,11 +1,27 @@
-extends Node
+extends PuzzleClickable
+class_name Reading
 
+@export var mesh: MeshInstance3D
+@export var reading: AudioStream
+@export var audio_stream: AudioStreamPlayer3D
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	solved = false
+	audio_stream.stream = reading 
 
+func on_clicked() -> void:
+	if clicked or solved or not interactable:
+		return
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	clicked = true
+	solved = true
+	interactable = false
+	SignalBus.puzzle_piece_solved.emit()
+	audio_stream.play() 
+	select_reading() 
+
+func select_reading() -> void:
+	# Turn the selected reading green 
+	var green_mat = StandardMaterial3D.new()
+	green_mat.albedo_color = Color.GREEN 
+	mesh.material_override = green_mat

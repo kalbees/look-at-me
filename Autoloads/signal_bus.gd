@@ -11,3 +11,11 @@ signal stop_interact_hover
 signal puzzle_status(status)
 signal already_solved
 signal remove_requested(gear)
+signal select_tower(tower)
+signal day_started(day)
+signal day_ended(day)
+signal all_puzzles_complete
+signal solve_tower(tower)
+signal change_computer_data(data)
+signal ready_to_send
+signal readings_sent
