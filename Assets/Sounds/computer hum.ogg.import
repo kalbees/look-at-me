@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b3cjf6dvlrkgb"
+path="res://.godot/imported/computer hum.ogg-ebf3594638a26fcf5aa56c91ce142187.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sounds/computer hum.ogg"
+dest_files=["res://.godot/imported/computer hum.ogg-ebf3594638a26fcf5aa56c91ce142187.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

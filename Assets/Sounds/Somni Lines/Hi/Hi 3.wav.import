@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Hi 3.wav-6e16c15925f54e8752c3ef51b87b3ba4.sam
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

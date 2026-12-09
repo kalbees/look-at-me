@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/The Lake 4.wav-b8650460b8ad94fbc4accf0f89792a
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

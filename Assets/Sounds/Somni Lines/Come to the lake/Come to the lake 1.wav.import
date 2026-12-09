@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Come to the lake 1.wav-88fdcba55f2b151bb9aebf
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

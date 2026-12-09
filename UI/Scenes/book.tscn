@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://byltrxd5jrl0x"]
 
 [ext_resource type="Script" uid="uid://ddvwaiywsh20g" path="res://UI/Scripts/book.gd" id="1_ijp41"]
+[ext_resource type="Texture2D" uid="uid://bhifgvkcawju5" path="res://Assets/Textures/Notebook.png" id="2_sb7td"]
+[ext_resource type="FontFile" uid="uid://v7fwhid385wb" path="res://UI/Fonts/GloriaHallelujah-Regular.ttf" id="3_n3bea"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+[sub_resource type="FontVariation" id="FontVariation_g4v7s"]
+base_font = ExtResource("3_n3bea")
+variation_embolden = 1.0
 
-[node name="Book" type="Control" unique_id=2068942708]
+[node name="Book" type="Control" unique_id=2068942708 node_paths=PackedStringArray("notes", "progress")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,12 +16,52 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ijp41")
+notes = NodePath("MarginContainer/HBoxContainer/Notes")
+progress = NodePath("MarginContainer/HBoxContainer/Progress")
 
-[node name="Panel" type="Panel" parent="." unique_id=1701172318]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1590715886]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+texture = ExtResource("2_sb7td")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=13075168]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_top = 130
+theme_override_constants/margin_right = 90
+theme_override_constants/margin_bottom = 130
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=321330290]
+layout_mode = 2
+theme_override_constants/separation = 136
+
+[node name="Progress" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=689070100]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_n3bea")
+theme_override_fonts/bold_font = SubResource("FontVariation_g4v7s")
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/bold_font_size = 40
+bbcode_enabled = true
+text = "This is a bunch of test text!!!!!!!!!"
+
+[node name="Notes" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=1843369384]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_n3bea")
+theme_override_fonts/bold_font = SubResource("FontVariation_g4v7s")
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/bold_font_size = 40
+bbcode_enabled = true
+text = "Other note text and stuff "

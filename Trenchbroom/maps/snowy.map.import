@@ -3,12 +3,12 @@
 importer="func_godot.map"
 type="Resource"
 uid="uid://d2vt66joy67xb"
-path="res://.godot/imported/snowy.map-41359dd4c59aca2d3001b5545b5a17ec.tres"
+path="res://.godot/imported/snowy.map-0ff7ea5cb750e1b522c3fc27118d8a84.tres"
 
 [deps]
 
-source_file="res://Trenchbroom/maps/snowy.map"
-dest_files=["res://.godot/imported/snowy.map-41359dd4c59aca2d3001b5545b5a17ec.tres"]
+source_file="res://Trenchbroom/Maps/snowy.map"
+dest_files=["res://.godot/imported/snowy.map-0ff7ea5cb750e1b522c3fc27118d8a84.tres"]
 
 [params]
 
