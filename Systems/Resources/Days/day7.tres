@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DayEvents" format=3 uid="uid://roncaq6y7fov"]
+
+[ext_resource type="Script" uid="uid://cwfq274hrxpfs" path="res://Systems/Resources/day_events.gd" id="1_aiwo3"]
+
+[resource]
+script = ExtResource("1_aiwo3")
+day_num = 7
+metadata/_custom_type_script = "uid://cwfq274hrxpfs"
