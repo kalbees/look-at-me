@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cc4vcmfqsdj8o"]
+
+[ext_resource type="Script" uid="uid://ckba5p7a2rv72" path="res://Autoloads/fade_transition.gd" id="1_le1cl"]
+
+[node name="FadeTransition" type="CanvasLayer" unique_id=1100087849 node_paths=PackedStringArray("color_rect")]
+script = ExtResource("1_le1cl")
+color_rect = NodePath("ColorRect")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=173657840]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
