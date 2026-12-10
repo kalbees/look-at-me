@@ -19,8 +19,16 @@ func _ready() -> void:
 		var curr_readings = current_readings.instantiate()
 		add_child(curr_readings)
 	
+	# Pick a random group of the available readings 
+		var reading_groups = curr_readings.get_children()
+		var num_groups = reading_groups.size()
+
+		var curr_group = randi_range(0, num_groups - 1)
+		
+		var selected_group = reading_groups[curr_group]
+	
 	# Get all the readings from the instantiated scene
-		readings = curr_readings.get_children() as Array[Reading]
+		readings = selected_group.get_children() as Array[Reading]
 
 	SignalBus.puzzle_piece_solved.connect(check_readings)
 	SignalBus.ready_to_send.connect(change_to_send)

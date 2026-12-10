@@ -53,7 +53,7 @@ func _physics_process(_delta: float) -> void:
 		if collider is PuzzleInteractable:
 			if not collider.interactable:
 				return
-			if collider is PuzzleDraggable:
+			if collider is PuzzleDraggable or collider is PuzzleRotatable:
 				collider.set_camera(puzzle_camera)
 				collider.on_clicked()
 				if collider.is_dragging:

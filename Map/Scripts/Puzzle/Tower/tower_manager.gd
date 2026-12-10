@@ -12,6 +12,7 @@ class_name TowerManager
 
 func _ready() -> void:
 	SignalBus.puzzle_piece_solved.connect(check_solution)
+	SignalBus.solve_tower.connect(solve_tower)
 	is_solved = false 
 	
 	# Configure all objects to be on puzzle collision layer 
@@ -65,6 +66,27 @@ func check_solution_validity() -> bool:
 		if not screw.solved:
 			return false
 	
-	print("ALL CONDITIONS SATISFIED")
 	# Everything has been satisfied 
+	SignalBus.puzzle_solved.emit(self)
 	return true 
+
+func solve_tower(tower) -> void: 
+	if tower != self:
+		return
+	
+	# Go through every component and override it with a solved version
+	lever.solved = true 
+	
+	panel.on_clicked() 
+	
+	for screw in screws: 
+		screw.on_clicked()
+		
+	for wire in wires:
+		wire.on_clicked() 
+	
+	if gear_area.starting_gear.is_broken:
+		pass
+		# TODO: PUT THE CONDITION HERE IDIOT!!!!!!!!!!!!!!!!!!!! 
+	
+	check_solution() 

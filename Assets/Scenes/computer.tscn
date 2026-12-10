@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dto8axtwwntry"]
+
+[ext_resource type="PackedScene" uid="uid://c74brngcbby3x" path="res://Assets/Models/Data/computer.glb" id="1_mb1hj"]
+
+[node name="computer" unique_id=39933005 instance=ExtResource("1_mb1hj")]

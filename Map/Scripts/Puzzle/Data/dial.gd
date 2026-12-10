@@ -31,11 +31,11 @@ func set_notch(num) -> void:
 
 func snap_rotation(angle: float) -> float:
 	# Get min angle and notch radian step 
-	var min = deg_to_rad(min_angle)
+	var min_num = deg_to_rad(min_angle)
 	var step = get_notch()
 
 	# Clamp rotation to min/max + snap to notch
-	var snapped_angle = clamp_rotation(min + snappedf(clamp_rotation(angle) - min, step))
+	var snapped_angle = clamp_rotation(min_num + snappedf(clamp_rotation(angle) - min_num, step))
 	return snapped_angle 
 
 func set_tower(num) -> void:

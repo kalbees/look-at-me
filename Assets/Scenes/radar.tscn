@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://30mamaygfitd"]
+
+[ext_resource type="PackedScene" uid="uid://dlm213l4mc1g6" path="res://Assets/Models/Data/Radar.glb" id="1_i503l"]
+[ext_resource type="Script" uid="uid://chuehxd7il2ix" path="res://Map/Scripts/Puzzle/Data/dial.gd" id="2_2e58l"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
+radius = 1.1
+
+[node name="Radar" unique_id=1136335024 instance=ExtResource("1_i503l")]
+
+[node name="Dial" type="Area3D" parent="Dial" parent_id_path=PackedInt32Array(236310430) index="0" unique_id=490110781]
+script = ExtResource("2_2e58l")
+metadata/_custom_type_script = "uid://chuehxd7il2ix"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial/Dial" index="0" unique_id=1108273811]
+shape = SubResource("CylinderShape3D_g4v7s")

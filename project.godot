@@ -21,6 +21,7 @@ buses/default_bus_layout="uid://7mvr6cffaow0"
 [autoload]
 
 SignalBus="*uid://ddjsgobmsqv5c"
+FadeTransition="*uid://cc4vcmfqsdj8o"
 
 [display]
 

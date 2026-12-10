@@ -15,7 +15,7 @@ func _ready() -> void:
 	solved = false 
 
 func on_clicked() -> void:
-	if clicked:
+	if clicked or solved or not interactable:
 		return
 	
 	clicked = true 
