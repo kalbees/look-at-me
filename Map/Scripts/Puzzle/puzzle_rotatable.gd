@@ -2,7 +2,7 @@ extends PuzzleInteractable
 class_name PuzzleRotatable
 
 @export var original_position: Vector3
-@export var rotation_direction: Vector3 = Vector3.FORWARD 
+@export var rotation_direction: Vector3 = Vector3.UP
 @export var rotation_sensitivity: float 
 @export var rotating_pivot: Node3D
 

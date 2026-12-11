@@ -2,14 +2,17 @@
 
 [ext_resource type="Script" uid="uid://d1n78yj1h7rme" path="res://Map/Scripts/Puzzle/Data/monitor.gd" id="1_6l8u2"]
 [ext_resource type="Texture2D" uid="uid://e6k2mb8oeqi3" path="res://Assets/Textures/sedi map.png" id="2_ajvdo"]
+[ext_resource type="PackedScene" uid="uid://6cdincpfojqk" path="res://Assets/Scenes/readings.tscn" id="3_0rlnr"]
 [ext_resource type="Texture2D" uid="uid://bcjgsdi7uobya" path="res://Assets/Models/Data/Radar_Dial.png" id="3_18kq5"]
 [ext_resource type="Texture2D" uid="uid://dgpteuwa28af7" path="res://Assets/Textures/data_sent.png" id="3_wlpsy"]
+[ext_resource type="PackedScene" uid="uid://da2b07scwigae" path="res://Assets/Scenes/data_button.tscn" id="4_0poun"]
 [ext_resource type="Script" uid="uid://chuehxd7il2ix" path="res://Map/Scripts/Puzzle/Data/dial.gd" id="4_57rm8"]
 [ext_resource type="Script" uid="uid://bnd2h6w2aq4ku" path="res://Map/Scripts/Puzzle/Data/calibrate.gd" id="4_ajvdo"]
 [ext_resource type="Script" uid="uid://dr4sqoe5dwgm7" path="res://Map/Scripts/Puzzle/Data/data_manager.gd" id="5_wlpsy"]
 [ext_resource type="Script" uid="uid://dktyx1pkqsh7" path="res://Map/Scripts/Puzzle/puzzle_interaction_area.gd" id="6_0poun"]
 [ext_resource type="Texture2D" uid="uid://okbxgo1q5p6h" path="res://Assets/Textures/radar.png" id="6_18kq5"]
 [ext_resource type="PackedScene" uid="uid://bquramfenjlsd" path="res://Assets/Scenes/tower_entry.tscn" id="7_57rm8"]
+[ext_resource type="AudioStream" uid="uid://d2rge2ludhti4" path="res://Assets/Sounds/dial.ogg" id="7_tqggm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_biwuk"]
 resource_name = "Material"
@@ -318,14 +321,20 @@ size = Vector3(2.75, 2.525, 4)
 transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 0.94, 0, 0, 0)
 mesh = SubResource("ArrayMesh_7c5mg")
 
-[node name="Computer Screen" type="MeshInstance3D" parent="computer" unique_id=716382118]
+[node name="Computer Screen" type="MeshInstance3D" parent="computer" unique_id=716382118 node_paths=PackedStringArray("reading_marker", "send_button")]
 transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 0.94, 0, 0, 0)
 mesh = SubResource("ArrayMesh_0rlnr")
 surface_material_override/0 = SubResource("StandardMaterial3D_18kq5")
 script = ExtResource("1_6l8u2")
+current_readings = ExtResource("3_0rlnr")
+reading_marker = NodePath("../../Marker3D")
+send_button = NodePath("DataButton")
 map = ExtResource("2_ajvdo")
 send = ExtResource("3_wlpsy")
 metadata/_custom_type_script = "uid://d1n78yj1h7rme"
+
+[node name="DataButton" parent="computer/Computer Screen" unique_id=352376380 instance=ExtResource("4_0poun")]
+transform = Transform3D(1.0638298, 0, 0, 0, 1.0638298, 0, 0, 0, 1.0638298, 0.6758327, 0.6334694, 0)
 
 [node name="Radar" type="Node3D" parent="." unique_id=1136335024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0665412)
@@ -334,13 +343,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0665412)
 transform = Transform3D(0.014967321, 0, 0, 0, 0.036141694, 0, 0, 0, 0.036141694, 0.83506113, -0.8810745, 0.664082)
 mesh = SubResource("ArrayMesh_n7jod")
 
-[node name="Calibrate" type="Area3D" parent="Radar/Button" unique_id=506060786]
+[node name="Calibrate" type="Area3D" parent="Radar/Button" unique_id=506060786 node_paths=PackedStringArray("mesh", "audio_stream", "towers")]
+collision_layer = 8
 script = ExtResource("4_ajvdo")
+mesh = NodePath("..")
+calibrate = ExtResource("7_tqggm")
+audio_stream = NodePath("AudioStreamPlayer3D")
+towers = [NodePath("../../Screen/TowerEntry4"), NodePath("../../Screen/TowerEntry2"), NodePath("../../Screen/TowerEntry"), NodePath("../../Screen/TowerEntry3"), NodePath("../../Screen/TowerEntry5")]
 metadata/_custom_type_script = "uid://bnd2h6w2aq4ku"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Radar/Button/Calibrate" unique_id=1316307409]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("CylinderShape3D_yf5fn")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Radar/Button/Calibrate" unique_id=1155543381]
 
 [node name="Cube_001" type="MeshInstance3D" parent="Radar" unique_id=1154041267]
 mesh = SubResource("ArrayMesh_7rf65")
@@ -349,16 +365,24 @@ mesh = SubResource("ArrayMesh_7rf65")
 transform = Transform3D(0, 0.05922315, 0, -0.05922315, 0, 0, 0, 0, 0.05922315, 0.82094234, -0.8710693, 0.82050043)
 mesh = SubResource("ArrayMesh_qre0m")
 
-[node name="Dial" type="Area3D" parent="Radar/Dial" unique_id=490110781 node_paths=PackedStringArray("rotating_pivot")]
+[node name="Dial" type="Area3D" parent="Radar/Dial" unique_id=490110781 node_paths=PackedStringArray("towers", "audio_stream", "calibrate", "rotating_pivot")]
 transform = Transform3D(-0.99716157, 0, 0.07529032, 0, 0.99999994, 0, -0.07529032, 0, -0.99716157, 0, 0, 0)
+collision_layer = 8
 script = ExtResource("4_57rm8")
 min_angle = -135.0
 max_angle = 135.0
+towers = [NodePath("../../Screen/TowerEntry4"), NodePath("../../Screen/TowerEntry2"), NodePath("../../Screen/TowerEntry"), NodePath("../../Screen/TowerEntry3"), NodePath("../../Screen/TowerEntry5")]
+audio_stream = NodePath("AudioStreamPlayer3D")
+dial = ExtResource("7_tqggm")
+calibrate = NodePath("../../Button/Calibrate")
+rotation_sensitivity = 0.3
 rotating_pivot = NodePath("..")
 metadata/_custom_type_script = "uid://chuehxd7il2ix"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Radar/Dial/Dial" unique_id=1108273811]
 shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Radar/Dial/Dial" unique_id=652822844]
 
 [node name="Light_002" type="MeshInstance3D" parent="Radar" unique_id=152520273]
 transform = Transform3D(0.009014614, 0, 0, 0, 0.02176765, 0, 0, 0, 0.02176765, 0.83506113, -0.8810745, -0.2709319)
@@ -410,3 +434,6 @@ debug_color = Color(0.99607843, 0, 0.17254902, 0.7411765)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1934481217]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.5196683, 0.02422452, -0.73114747)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1696173681]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.0004945919, 0, 0)

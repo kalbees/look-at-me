@@ -10,9 +10,15 @@ albedo_color = Color(1, 0, 0, 1)
 material = SubResource("StandardMaterial3D_t3jvp")
 size = Vector3(0.07, 0.07, 0.07)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rs5il"]
+render_priority = 0
+shader = ExtResource("2_rs5il")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 0.01
+
 [node name="TowerEntry" type="MeshInstance3D" unique_id=1212160837]
 transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_g4v7s")
 script = ExtResource("1_sse4d")
-selection_shader = ExtResource("2_rs5il")
+selection_shader = SubResource("ShaderMaterial_rs5il")
 metadata/_custom_type_script = "uid://u0uuyqc680dh"

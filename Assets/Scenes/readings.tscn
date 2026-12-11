@@ -4,7 +4,7 @@
 
 [node name="Readings" type="Node3D" unique_id=695720079]
 
-[node name="ReadingGroup1" type="Node3D" parent="." unique_id=2044319690]
+[node name="ReadingGroup1" type="Node3D" parent="." unique_id=2044319690 groups=["normal_readings"]]
 visible = false
 
 [node name="Reading" parent="ReadingGroup1" unique_id=496330582 instance=ExtResource("2_6557h")]
@@ -19,7 +19,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.25
 [node name="Reading4" parent="ReadingGroup1" unique_id=266704197 instance=ExtResource("2_6557h")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.3668363, 0.8028102, 0.6646931)
 
-[node name="ReadingGroup2" type="Node3D" parent="." unique_id=2087397591]
+[node name="ReadingGroup2" type="Node3D" parent="." unique_id=2087397591 groups=["normal_readings"]]
 visible = false
 
 [node name="Reading" parent="ReadingGroup2" unique_id=1215943428 instance=ExtResource("2_6557h")]
@@ -37,7 +37,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.34
 [node name="Reading5" parent="ReadingGroup2" unique_id=1945744821 instance=ExtResource("2_6557h")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.39271247, 0.8689855, 0.6646931)
 
-[node name="ReadingGroup3" type="Node3D" parent="." unique_id=803796642]
+[node name="ReadingGroup3" type="Node3D" parent="." unique_id=803796642 groups=["normal_readings"]]
 visible = false
 
 [node name="Reading" parent="ReadingGroup3" unique_id=673675669 instance=ExtResource("2_6557h")]
@@ -55,7 +55,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.29
 [node name="Reading5" parent="ReadingGroup3" unique_id=992632072 instance=ExtResource("2_6557h")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.10301018, 0.608162, 0.6646931)
 
-[node name="ReadingGroupCabin" type="Node3D" parent="." unique_id=1200290793]
+[node name="ReadingGroupCabin" type="Node3D" parent="." unique_id=1200290793 groups=["cabin_readings"]]
 visible = false
 
 [node name="Reading" parent="ReadingGroupCabin" unique_id=861015740 instance=ExtResource("2_6557h")]
@@ -79,7 +79,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.34
 [node name="Reading7" parent="ReadingGroupCabin" unique_id=718531170 instance=ExtResource("2_6557h")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.23597115, 0.6960122, 0.6646931)
 
-[node name="ReadingGroupCabin2" type="Node3D" parent="." unique_id=1623277474]
+[node name="ReadingGroupCabin2" type="Node3D" parent="." unique_id=1623277474 groups=["cabin_readings"]]
 visible = false
 
 [node name="Reading" parent="ReadingGroupCabin2" unique_id=2114929457 instance=ExtResource("2_6557h")]
@@ -109,7 +109,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.26
 [node name="Reading9" parent="ReadingGroupCabin2" unique_id=323373550 instance=ExtResource("2_6557h")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.34123683, 0.76973134, 0.6646931)
 
-[node name="ReadingGroupLand" type="Node3D" parent="." unique_id=917062194]
+[node name="ReadingGroupLand" type="Node3D" parent="." unique_id=917062194 groups=["land_reading"]]
 visible = false
 
 [node name="Reading" parent="ReadingGroupLand" unique_id=1855752311 instance=ExtResource("2_6557h")]
@@ -172,7 +172,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0
 [node name="Reading20" parent="ReadingGroupLand" unique_id=1229369879 instance=ExtResource("2_6557h")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.003679186, 0.4872297, 0.6646931)
 
-[node name="ReadingGroupSingle" type="Node3D" parent="." unique_id=4930963]
+[node name="ReadingGroupSingle" type="Node3D" parent="." unique_id=4930963 groups=["single_reading"]]
 visible = false
 
 [node name="Reading" parent="ReadingGroupSingle" unique_id=612600909 instance=ExtResource("2_6557h")]

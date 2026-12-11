@@ -12,6 +12,7 @@ signal puzzle_status(status)
 signal already_solved
 signal remove_requested(gear)
 signal select_tower(tower)
+signal deselect_tower(tower)
 signal day_started(day)
 signal day_ended(day)
 signal all_puzzles_complete

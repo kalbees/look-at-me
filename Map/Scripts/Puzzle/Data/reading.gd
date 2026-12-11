@@ -6,6 +6,7 @@ class_name Reading
 @export var audio_stream: AudioStreamPlayer3D
 
 func _ready() -> void:
+	clicked = false 
 	solved = false
 	audio_stream.stream = reading 
 
