@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://7mvr6cffaow0"
 
 SignalBus="*uid://ddjsgobmsqv5c"
 FadeTransition="*uid://cc4vcmfqsdj8o"
+DayManager="*uid://chl4dajvd1o3k"
 
 [display]
 

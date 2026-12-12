@@ -20,3 +20,9 @@ signal solve_tower(tower)
 signal change_computer_data(data)
 signal ready_to_send
 signal readings_sent
+signal send_somni_audio(audio)
+signal fade_to_black
+signal fade_start
+signal fade_end 
+signal cutscene_playing 
+signal cutscene_not_playing

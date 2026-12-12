@@ -13,6 +13,7 @@ class_name TowerManager
 func _ready() -> void:
 	SignalBus.puzzle_piece_solved.connect(check_solution)
 	SignalBus.solve_tower.connect(solve_tower)
+	SignalBus.puzzle_status.connect(toggle_gear)
 	is_solved = false 
 	
 	# Configure all objects to be on puzzle collision layer 
@@ -37,6 +38,7 @@ func _ready() -> void:
 	gear_area.starting_gear.is_randomized = true
 	if not gear_area.starting_gear.is_broken:
 		gear.queue_free()
+	gear.hide() 
 
 func check_solution() -> void:
 	if is_solved:
@@ -70,6 +72,14 @@ func check_solution_validity() -> bool:
 	SignalBus.puzzle_solved.emit(self)
 	return true 
 
+func toggle_gear(status) -> void:
+	# Make gear show up or not depending on if a tower is being worked on 
+	if gear != null:
+		if status:
+			gear.show()
+		else:
+			gear.hide()
+
 func solve_tower(tower) -> void: 
 	if tower != self:
 		return
@@ -87,6 +97,6 @@ func solve_tower(tower) -> void:
 	
 	if gear_area.starting_gear.is_broken:
 		pass
-		# TODO: PUT THE CONDITION HERE IDIOT!!!!!!!!!!!!!!!!!!!! 
+		# TODO: PUT THE CONDITION HERE 
 	
 	check_solution() 

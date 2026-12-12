@@ -98,8 +98,8 @@ func enter_puzzle() -> void:
 	# Start puzzle
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	clicked = not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
-	SignalBus.puzzle_status.emit(true)
 	in_puzzle = true
+	SignalBus.puzzle_status.emit(true)
 
 func move_to_position(curr_camera, target_pos) -> void:
 	camera_moving = true
@@ -130,6 +130,11 @@ func raycast_mouse() -> Dictionary:
 	return result
 
 func exit_puzzle() -> void:
+	if not in_puzzle or camera_moving or not is_instance_valid(player_camera):
+		return
+
+	# Block recursive exits when releasing an object completes the puzzle
+	camera_moving = true
 	if is_instance_valid(held_object):
 		var released = held_object
 		held_object = null
@@ -143,9 +148,9 @@ func exit_puzzle() -> void:
 	# Return player control 
 	player_camera.make_current()
 	SignalBus.toggle_movement.emit(true)
+	in_puzzle = false
 	SignalBus.puzzle_status.emit(false)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	in_puzzle = false
 
 func reset_puzzle() -> void:
 	return

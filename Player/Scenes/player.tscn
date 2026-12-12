@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c0ne3ypql1oog" path="res://Player/Scripts/player.gd" id="1_i823h"]
 [ext_resource type="Script" uid="uid://ce38stduoj4ca" path="res://Player/Scripts/whispers.gd" id="2_vov0p"]
+[ext_resource type="Texture2D" uid="uid://b2mvgsx7bgukq" path="res://Assets/Textures/sedi_shadow.png" id="3_52sos"]
+[ext_resource type="Texture2D" uid="uid://cajsj5yhue5je" path="res://Assets/Textures/sedi_shadow2.png" id="4_bw35f"]
+[ext_resource type="Texture2D" uid="uid://n7y7xmn2kka4" path="res://Assets/Textures/sedi_shadow3.png" id="5_xwb2w"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
@@ -9,16 +12,56 @@
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g4v7s"]
 
-[node name="Player" type="CharacterBody3D" unique_id=259282468 node_paths=PackedStringArray("head", "camera", "ray") groups=["player"]]
+[sub_resource type="AtlasTexture" id="AtlasTexture_omv0o"]
+atlas = ExtResource("3_52sos")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omv0o")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_52sos")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bw35f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xwb2w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bw35f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_52sos")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody3D" unique_id=259282468 node_paths=PackedStringArray("head", "camera", "ray", "shadow", "other_shadow", "shadow_marker") groups=["player"]]
 script = ExtResource("1_i823h")
 head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
 ray = NodePath("Head/Camera3D/RayCast3D")
+shadow = NodePath("Marker3D/AnimatedSprite3D")
+other_shadow = NodePath("Marker3D/AnimatedSprite3D2")
+shadow_marker = NodePath("Marker3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=371406036]
 shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1820865692]
+visible = false
+cast_shadow = 0
 mesh = SubResource("CapsuleMesh_g4v7s")
 
 [node name="Head" type="Node3D" parent="." unique_id=1688065187]
@@ -46,3 +89,22 @@ player = NodePath("..")
 bus = &"Somni"
 
 [node name="Timer" type="Timer" parent="." unique_id=1378028113]
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1015658575]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Marker3D" unique_id=1615517823]
+cast_shadow = 3
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"walk"
+
+[node name="AnimatedSprite3D2" type="AnimatedSprite3D" parent="Marker3D" unique_id=675976166]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+cast_shadow = 3
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"walk"

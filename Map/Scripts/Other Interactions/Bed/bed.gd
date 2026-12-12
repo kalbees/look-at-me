@@ -12,7 +12,8 @@ func interact() -> void:
 	if not can_sleep:
 		return
 	
-	# TODO: night -> sleep transition 
+	# Fade to black transition
+	SignalBus.fade_to_black.emit() 
 
 	# Signal to day manager
 	SignalBus.day_ended.emit(curr_day)
