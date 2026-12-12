@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://dktyx1pkqsh7" path="res://Map/Scripts/Puzzle/puzzle_interaction_area.gd" id="6_0poun"]
 [ext_resource type="Texture2D" uid="uid://okbxgo1q5p6h" path="res://Assets/Textures/radar.png" id="6_18kq5"]
 [ext_resource type="PackedScene" uid="uid://bquramfenjlsd" path="res://Assets/Scenes/tower_entry.tscn" id="7_57rm8"]
-[ext_resource type="AudioStream" uid="uid://d2rge2ludhti4" path="res://Assets/Sounds/dial.ogg" id="7_tqggm"]
+[ext_resource type="AudioStream" uid="uid://d2rge2ludhti4" path="res://Assets/Sounds/Data/dial.ogg" id="7_tqggm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_biwuk"]
 resource_name = "Material"

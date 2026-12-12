@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dc7m34xqr5pds"]
 
 [ext_resource type="Script" uid="uid://e4745ucyt7gr" path="res://Map/Scripts/Puzzle/Data/reading.gd" id="1_k5cvd"]
-[ext_resource type="AudioStream" uid="uid://bgouum8axwv3q" path="res://Assets/Sounds/select.ogg" id="2_xbdry"]
+[ext_resource type="AudioStream" uid="uid://bgouum8axwv3q" path="res://Assets/Sounds/Data/select.ogg" id="2_xbdry"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
 albedo_color = Color(1, 0, 0, 1)

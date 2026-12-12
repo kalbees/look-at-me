@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d35fnw0tqn3gf"
+path="res://.godot/imported/snow step.ogg-56ba7e83d3001302f3ce6c5424de1b72.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sounds/Steps/snow step.ogg"
+dest_files=["res://.godot/imported/snow step.ogg-56ba7e83d3001302f3ce6c5424de1b72.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
