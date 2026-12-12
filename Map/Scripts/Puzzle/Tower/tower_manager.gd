@@ -80,23 +80,30 @@ func toggle_gear(status) -> void:
 		else:
 			gear.hide()
 
-func solve_tower(tower) -> void: 
-	if tower != self:
+func solve_tower(tower) -> void:
+	if tower != self or is_solved:
 		return
-	
+
+	# Prevent pieces from solving the tower early 
+	is_solved = true
+
 	# Go through every component and override it with a solved version
-	lever.solved = true 
-	
-	panel.on_clicked() 
-	
-	for screw in screws: 
+	panel.on_clicked()
+	for screw in screws:
 		screw.on_clicked()
-		
 	for wire in wires:
-		wire.on_clicked() 
-	
-	if gear_area.starting_gear.is_broken:
-		pass
-		# TODO: PUT THE CONDITION HERE 
-	
-	check_solution() 
+		if not wire.solved:
+			wire.on_clicked()
+
+	if is_instance_valid(gear_area.starting_gear):
+		gear_area.starting_gear.set_broken(false)
+		gear_area.solved = true
+	if is_instance_valid(gear) and not gear.is_installed:
+		gear.interactable = false
+		gear.hide()
+
+	if not lever.solved:
+		lever.on_clicked()
+
+	is_solved = false
+	check_solution()
