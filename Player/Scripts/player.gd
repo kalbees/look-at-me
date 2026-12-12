@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	# Figure out if running or walking 
-	if Input.is_action_just_pressed("run"):
+	if Input.is_action_pressed("run"):
 		curr_speed = run_speed
 	else: 
 		curr_speed = walk_speed
