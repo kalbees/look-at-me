@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://1qu47akvkgcn"
+path="res://.godot/imported/wood step.ogg-3b61fcdcc7d50009a710da2c2c042f4a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sounds/Steps/wood step.ogg"
+dest_files=["res://.godot/imported/wood step.ogg-3b61fcdcc7d50009a710da2c2c042f4a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

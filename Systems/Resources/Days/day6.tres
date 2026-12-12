@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DayEvents" format=3 uid="uid://bhrujkdby6jw5"]
+
+[ext_resource type="Script" uid="uid://cwfq274hrxpfs" path="res://Systems/Resources/day_events.gd" id="1_75tqc"]
+
+[resource]
+script = ExtResource("1_75tqc")
+day_num = 6
+moon_event = true
+metadata/_custom_type_script = "uid://cwfq274hrxpfs"

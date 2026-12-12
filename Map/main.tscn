@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://r42xcbm3iruf"]
+
+[ext_resource type="Script" uid="uid://b04sfswayhmvh" path="res://Systems/Resources/day_scene.gd" id="1_g72r7"]
+[ext_resource type="Script" uid="uid://cwfq274hrxpfs" path="res://Systems/Resources/day_events.gd" id="2_ce33l"]
+[ext_resource type="Resource" uid="uid://dw8cha44gg4mf" path="res://Systems/Resources/Days/day1.tres" id="3_jfxw6"]
+[ext_resource type="Resource" uid="uid://bsbokmfngkhrx" path="res://Systems/Resources/Days/day2.tres" id="4_0x3we"]
+[ext_resource type="Resource" uid="uid://bl8yn1ui66dlp" path="res://Systems/Resources/Days/day3.tres" id="5_hhbe4"]
+[ext_resource type="Resource" uid="uid://bbqxp84u2w35f" path="res://Systems/Resources/Days/day4.tres" id="6_fcgwd"]
+[ext_resource type="Resource" uid="uid://dc5njlultl445" path="res://Systems/Resources/Days/day5.tres" id="7_0pyg0"]
+[ext_resource type="Resource" uid="uid://bhrujkdby6jw5" path="res://Systems/Resources/Days/day6.tres" id="8_unfaf"]
+[ext_resource type="Resource" uid="uid://roncaq6y7fov" path="res://Systems/Resources/Days/day7.tres" id="9_0jha8"]
+[ext_resource type="Resource" uid="uid://c0vvivkl1altc" path="res://Systems/Resources/Days/day8.tres" id="10_st548"]
+[ext_resource type="Resource" uid="uid://1j6hbi0ss7s1" path="res://Systems/Resources/Days/day9.tres" id="11_cbfoi"]
+[ext_resource type="Resource" uid="uid://cu3yymu7xad7f" path="res://Systems/Resources/Days/day10.tres" id="12_sx55e"]
+
+[node name="Main" type="Node3D" unique_id=870523172]
+script = ExtResource("1_g72r7")
+day_data = Array[ExtResource("2_ce33l")]([ExtResource("3_jfxw6"), ExtResource("4_0x3we"), ExtResource("5_hhbe4"), ExtResource("6_fcgwd"), ExtResource("7_0pyg0"), ExtResource("8_unfaf"), ExtResource("9_0jha8"), ExtResource("10_st548"), ExtResource("11_cbfoi"), ExtResource("12_sx55e")])

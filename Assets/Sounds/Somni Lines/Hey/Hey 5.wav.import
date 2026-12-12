@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chn4vsfb5jtvf"
+path="res://.godot/imported/Hey 5.wav-94a3d0082db9003bd8f914b543dc6777.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/Somni Lines/Hey/Hey 5.wav"
+dest_files=["res://.godot/imported/Hey 5.wav-94a3d0082db9003bd8f914b543dc6777.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=true
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

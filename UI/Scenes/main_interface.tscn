@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bfs0dy57i2b8m"]
+
+[ext_resource type="Texture2D" uid="uid://c14q3nmxuxwmh" path="res://Assets/Textures/Book_Icon.png" id="1_qjogb"]
+[ext_resource type="FontFile" uid="uid://cx5xn6op8w8m6" path="res://UI/Fonts/Pixel Times Bold.ttf" id="2_fv3me"]
+[ext_resource type="FontFile" uid="uid://csnodvqsanrsg" path="res://UI/Fonts/Pixel Times.ttf" id="3_857yj"]
+[ext_resource type="Script" uid="uid://k8ywuocrogbj" path="res://UI/Scripts/label_text.gd" id="4_vonsa"]
+
+[sub_resource type="FontVariation" id="FontVariation_yf5fn"]
+base_font = ExtResource("2_fv3me")
+variation_transform = Transform2D(1, 0.24, 0, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="FontVariation_g4v7s"]
+base_font = ExtResource("3_857yj")
+variation_transform = Transform2D(1, 0.22, 0, 1, 0, 0)
+
+[node name="MainInterface" type="Control" unique_id=645108390]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1670521178]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -121.0
+offset_right = 121.0
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=882148727]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_qjogb")
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1020929081]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_fv3me")
+theme_override_font_sizes/font_size = 25
+text = "R"
+horizontal_alignment = 2
+vertical_alignment = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=374707133]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer2" unique_id=1822848392]
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("3_857yj")
+theme_override_fonts/bold_font = ExtResource("2_fv3me")
+theme_override_fonts/bold_italics_font = SubResource("FontVariation_yf5fn")
+theme_override_fonts/italics_font = SubResource("FontVariation_g4v7s")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+bbcode_enabled = true
+text = "[i]Press [E] to interact.[/i]"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_vonsa")

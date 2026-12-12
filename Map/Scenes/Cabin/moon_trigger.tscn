@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://buil1fbede1mf"]
+
+[ext_resource type="Script" uid="uid://bn3p8lvt52nq1" path="res://Map/Scripts/Other Interactions/moon_trigger.gd" id="1_j4jhv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(2, 2, 2)
+
+[node name="MoonTrigger" type="Area3D" unique_id=815737293]
+script = ExtResource("1_j4jhv")
+metadata/_custom_type_script = "uid://bn3p8lvt52nq1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1159620243]
+shape = SubResource("BoxShape3D_g4v7s")
+debug_color = Color(0.7349514, 0.22824445, 0.99999994, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -3,25 +3,29 @@ class_name PuzzleDropArea
 
 @export var accepted_draggable: PuzzleDraggable
 
-var solved: bool = false 
+var solved: bool = false
 
 func _ready() -> void:
-	return
+	SignalBus.draggable_dropped.connect(on_draggable_dropped)
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-		if not solved:
-			for area in get_overlapping_areas():
-				if area == accepted_draggable:
-					snap_draggable(area)
-					break
+func on_draggable_dropped(draggable: PuzzleDraggable) -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 
-func _on_area_entered(area) -> void:
-	if area == accepted_draggable and not solved:
-		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			snap_draggable(area)
-			solved = true 
+	if not is_instance_valid(draggable):
+		return
 
-func snap_draggable(draggable) -> void: 
-	draggable.global_position = global_position
-	draggable.global_rotation = global_rotation
+	if can_accept(draggable) and overlaps_area(draggable):
+		snap_draggable(draggable)
+
+func _on_area_entered(_area) -> void:
+	pass
+
+func can_accept(draggable) -> bool:
+	return draggable == accepted_draggable and not solved and not draggable.is_dragging
+
+func snap_draggable(_draggable) -> void:
+	# draggable.global_position = global_position
+	# draggable.global_rotation = global_rotation
+
+	solved = true

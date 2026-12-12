@@ -14,9 +14,15 @@ config/name="Look At Me (Frostbite Jam)"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://7mvr6cffaow0"
+
 [autoload]
 
 SignalBus="*uid://ddjsgobmsqv5c"
+FadeTransition="*uid://cc4vcmfqsdj8o"
+DayManager="*uid://chl4dajvd1o3k"
 
 [display]
 
@@ -36,6 +42,7 @@ folder_colors={
 "res://Map/": "green",
 "res://Player/": "blue",
 "res://Shaders/": "pink",
+"res://Systems/": "yellow",
 "res://Trenchbroom/": "orange",
 "res://UI/": "purple",
 "res://addons/": "orange"
@@ -86,9 +93,9 @@ escape={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
-puzzle_click={
+book={
 "deadzone": 0.2,
-"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":114,"location":0,"echo":false,"script":null)
 ]
 }
 
