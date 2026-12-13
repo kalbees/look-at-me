@@ -13,33 +13,69 @@
 [ext_resource type="Resource" uid="uid://1j6hbi0ss7s1" path="res://Systems/Resources/Days/day9.tres" id="11_cbfoi"]
 [ext_resource type="Resource" uid="uid://cu3yymu7xad7f" path="res://Systems/Resources/Days/day10.tres" id="12_sx55e"]
 [ext_resource type="Texture2D" uid="uid://dwit3nteydt1p" path="res://Assets/Textures/Sky.png" id="13_0jha8"]
+[ext_resource type="PackedScene" uid="uid://buil1fbede1mf" path="res://Map/Scenes/Cabin/moon_trigger.tscn" id="13_di800"]
 [ext_resource type="PackedScene" uid="uid://r6k666jb8tc" path="res://Player/Scenes/player.tscn" id="13_unfaf"]
-[ext_resource type="Material" uid="uid://2iuqv5k5kr8k" path="res://Trenchbroom/textures/snow.tres" id="14_0jha8"]
+[ext_resource type="Material" uid="uid://2iuqv5k5kr8k" path="res://Trenchbroom/Textures/snow.tres" id="14_0jha8"]
+[ext_resource type="Texture2D" uid="uid://c2jnd0bdu3lod" path="res://Assets/Textures/Moon_2.png" id="14_7ssqt"]
+[ext_resource type="AudioStream" uid="uid://c3q7h7fv57xpa" path="res://Assets/Sounds/Special/moon boom.ogg" id="15_pbtgi"]
 [ext_resource type="ArrayMesh" uid="uid://c6gk7ypg70ox3" path="res://Assets/Models/Lake.obj" id="15_st548"]
 [ext_resource type="PackedScene" uid="uid://crlvo13j6p8bh" path="res://Assets/Models/lake trees.glb" id="16_cbfoi"]
-[ext_resource type="Shader" uid="uid://10g615de56pn" path="res://shader/frosted_glass.gdshader" id="17_sx55e"]
+[ext_resource type="Shader" uid="uid://bs0ndre0xaguk" path="res://Shaders/ice.gdshader" id="18_di800"]
 [ext_resource type="ArrayMesh" uid="uid://dtjk1kr2ckpu3" path="res://Assets/Models/Cabin.obj" id="18_xqwin"]
 [ext_resource type="PackedScene" uid="uid://dmqyoh218fknm" path="res://Assets/Models/Cabin/Desk.glb" id="19_0jha8"]
 [ext_resource type="PackedScene" uid="uid://d2qeyodwp0qcx" path="res://Assets/Scenes/data.tscn" id="20_st548"]
 [ext_resource type="PackedScene" uid="uid://bkdowrkegbv8g" path="res://Map/Scenes/Cabin/bed.tscn" id="21_cbfoi"]
 [ext_resource type="PackedScene" uid="uid://66851q2gl65c" path="res://Assets/Scenes/tower.tscn" id="22_sx55e"]
+[ext_resource type="PackedScene" uid="uid://bump7gfdddj6h" path="res://UI/Scenes/crosshair.tscn" id="24_mepm0"]
+[ext_resource type="Shader" uid="uid://74n71u6hrljt" path="res://Shaders/canvas_dither.gdshader" id="25_8pay8"]
+[ext_resource type="PackedScene" uid="uid://bfs0dy57i2b8m" path="res://UI/Scenes/main_interface.tscn" id="25_dhcxm"]
+[ext_resource type="Texture2D" uid="uid://jky8kinu04n5" path="res://Assets/Textures/palette_horizontal_long.png" id="26_4ejfu"]
+[ext_resource type="PackedScene" uid="uid://byltrxd5jrl0x" path="res://UI/Scenes/book.tscn" id="26_dhcxm"]
+[ext_resource type="PackedScene" uid="uid://dfrqayf8o46kk" path="res://Map/Scenes/Lake/low_poly_somni.tscn" id="28_avgur"]
+[ext_resource type="AudioStream" uid="uid://c3lbe1ac33qrf" path="res://Assets/Sounds/Environment/wind.ogg" id="29_4iyt5"]
+[ext_resource type="Texture2D" uid="uid://cf717bfscinv5" path="res://Assets/Textures/Moon_1.png" id="32_ptf1r"]
+[ext_resource type="Script" uid="uid://b7dww5ggwqoll" path="res://Map/Scripts/ambient_player.gd" id="34_kwhl1"]
+[ext_resource type="AudioStream" uid="uid://y2n4a7q4dip4" path="res://Assets/Sounds/Special/somni aura.ogg" id="35_wcycj"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jjwwb"]
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_xqwin"]
+panorama = ExtResource("13_0jha8")
+
+[sub_resource type="Sky" id="Sky_1dysl"]
+sky_material = SubResource("PanoramaSkyMaterial_xqwin")
+
+[sub_resource type="Environment" id="Environment_mepm0"]
+background_mode = 2
+sky = SubResource("Sky_1dysl")
+fog_light_color = Color(0.45490196, 0.5529412, 0.60784316, 1)
+fog_sun_scatter = 0.5
+fog_sky_affect = 0.324
+adjustment_enabled = true
+adjustment_contrast = 1.22
+adjustment_saturation = 0.84
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2hb64"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qo0kk"]
+noise = SubResource("FastNoiseLite_2hb64")
+normalize = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_idvag"]
 render_priority = 0
-shader = ExtResource("17_sx55e")
-shader_parameter/color = Color(0.8220083, 0.88391316, 0.8870768, 1)
-shader_parameter/color_coat = 0.9499999787656
-shader_parameter/oilyness = 0.0
-shader_parameter/rim_amount = 0.60999998636528
-shader_parameter/rim_shape = 1.6499999668445202
+shader = ExtResource("18_di800")
+shader_parameter/color = Color(0, 1, 1, 1)
+shader_parameter/color_coat = 0.0
+shader_parameter/oilyness = 0.1
+shader_parameter/rim_amount = 0.8
+shader_parameter/rim_shape = 3.6299999225875603
 shader_parameter/rim_color = Color(1, 1, 1, 1)
-shader_parameter/refraction_strength = 0.09999997541280004
-shader_parameter/blur_amount = 0.57400002400512
-shader_parameter/roughness_affect = 0.0
-shader_parameter/roughness = 0.00999999977648
+shader_parameter/refraction_strength = -2.2352000028647012e-08
+shader_parameter/blur_amount = 4.0
+shader_parameter/roughness_affect = 1.0
+shader_parameter/roughness = 0.60999998636528
+shader_parameter/roughness_texture = SubResource("NoiseTexture2D_qo0kk")
 
 [sub_resource type="BoxMesh" id="BoxMesh_di800"]
-material = SubResource("ShaderMaterial_jjwwb")
 size = Vector3(95.237595, 1, 98.0359)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_avgur"]
@@ -64,23 +100,45 @@ size = Vector3(2.680664, 0.4560547, 1.1846924)
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1.1491928, 0.98046875, 0.70910645)
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_xqwin"]
-panorama = ExtResource("13_0jha8")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("25_8pay8")
+shader_parameter/shader_enabled = true
+shader_parameter/palette = ExtResource("26_4ejfu")
+shader_parameter/dithering = true
+shader_parameter/dithering_size = 2
+shader_parameter/resolution_scale = 2
+shader_parameter/quantization_level = 16
+shader_parameter/palette_size = 60
+shader_parameter/use_palette = true
 
-[sub_resource type="Sky" id="Sky_1dysl"]
-sky_material = SubResource("PanoramaSkyMaterial_xqwin")
-
-[sub_resource type="Environment" id="Environment_mepm0"]
-background_mode = 2
-sky = SubResource("Sky_1dysl")
-ambient_light_sky_contribution = 0.0
-
-[node name="Main" type="Node3D" unique_id=870523172]
+[node name="Main" type="Node3D" unique_id=870523172 node_paths=PackedStringArray("towers", "other_puzzles", "somni")]
 script = ExtResource("1_g72r7")
 day_data = Array[ExtResource("2_ce33l")]([ExtResource("3_jfxw6"), ExtResource("4_0x3we"), ExtResource("5_hhbe4"), ExtResource("6_fcgwd"), ExtResource("7_0pyg0"), ExtResource("8_unfaf"), ExtResource("9_0jha8"), ExtResource("10_st548"), ExtResource("11_cbfoi"), ExtResource("12_sx55e")])
+towers = [NodePath("Cabin/Tower/TowerManager"), NodePath("Cabin/Tower2/TowerManager"), NodePath("Cabin/Tower3/TowerManager"), NodePath("Cabin/Tower4/TowerManager"), NodePath("Cabin/Tower5/TowerManager")]
+other_puzzles = [NodePath("Cabin/Data/DataManager")]
+somni = NodePath("Low Poly Somni")
+
+[node name="MoonTrigger" parent="." unique_id=815737293 node_paths=PackedStringArray("moon", "moon_camera", "player_camera", "audio_stream") instance=ExtResource("13_di800")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.3735, 29.31927, -18.493504)
+collision_layer = 2
+moon = NodePath("../Moon")
+moon_destroyed = ExtResource("14_7ssqt")
+moon_camera = NodePath("../Camera3D")
+player_camera = NodePath("../Player/Head/Camera3D")
+blow_up_sound = ExtResource("15_pbtgi")
+audio_stream = NodePath("../Moon/AudioStreamPlayer3D")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=714653461]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 107.060646, 0)
+light_color = Color(0.67058825, 0.7647059, 0.92156863, 1)
+light_energy = 0.1
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=203580310]
+environment = SubResource("Environment_mepm0")
 
 [node name="Player" parent="." unique_id=259282468 instance=ExtResource("13_unfaf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.65502, 27.725086, -6.645603)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.547546, 28.159037, -31.034077)
 
 [node name="Lake" type="Node3D" parent="." unique_id=1938979881]
 metadata/_edit_lock_ = true
@@ -93,19 +151,17 @@ metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Lake/Lake" unique_id=1247039163]
 transform = Transform3D(1, 0, 0, 0, 0.31110382, 0, 0, 0, 1, 74.26202, -8.694394, -31.084244)
+material_override = SubResource("ShaderMaterial_idvag")
 mesh = SubResource("BoxMesh_di800")
-metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Lake/Lake/MeshInstance3D" unique_id=1754457531]
+[node name="StaticBody3D" type="StaticBody3D" parent="Lake/Lake/MeshInstance3D" unique_id=1754457531 groups=["lake", "snow"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Lake/Lake/MeshInstance3D/StaticBody3D" unique_id=1826208733]
-visible = false
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lake/Lake/MeshInstance3D/StaticBody3D" unique_id=1826208733 groups=["lake"]]
 shape = SubResource("ConcavePolygonShape3D_avgur")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Lake/Lake" unique_id=783374914]
+[node name="StaticBody3D" type="StaticBody3D" parent="Lake/Lake" unique_id=783374914 groups=["snow"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Lake/Lake/StaticBody3D" unique_id=1379520697]
-visible = false
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lake/Lake/StaticBody3D" unique_id=1379520697 groups=["snow"]]
 shape = SubResource("ConcavePolygonShape3D_0jha8")
 
 [node name="lake trees" parent="Lake" unique_id=5302700 instance=ExtResource("16_cbfoi")]
@@ -116,13 +172,11 @@ metadata/_edit_lock_ = true
 
 [node name="Tree" type="CollisionShape3D" parent="Lake/lake trees/StaticBody3D" unique_id=1539064805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.98114, 7.7055855, -82.82711)
-visible = false
 shape = SubResource("CylinderShape3D_mepm0")
 debug_color = Color(0, 0.64843863, 0.21017802, 0.41960785)
 
 [node name="Bounds" type="CollisionShape3D" parent="Lake/lake trees/StaticBody3D" unique_id=1388075056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6155005, 4.3710136, 1.262804)
-visible = false
 shape = SubResource("ConcavePolygonShape3D_dhcxm")
 debug_color = Color(0.8035504, 0.4182754, 9.62615e-07, 0.41960785)
 
@@ -133,39 +187,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.20583, 29.46352, -23.3254
 mesh = ExtResource("18_xqwin")
 metadata/_edit_lock_ = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cabin/Cabin" unique_id=704207754]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cabin/Cabin" unique_id=704207754 groups=["cabin"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin/Cabin/StaticBody3D" unique_id=454141703]
-visible = false
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin/Cabin/StaticBody3D" unique_id=454141703 groups=["cabin"]]
 shape = SubResource("ConcavePolygonShape3D_4iyt5")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Cabin/Cabin/StaticBody3D" unique_id=1069428999]
 transform = Transform3D(1, 0, 0, 0, 0.91207683, -0.41001955, 0, 0.41001955, 0.91207683, -1.2162285, -2.152958, 5.423565)
 shape = SubResource("BoxShape3D_8pay8")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Cabin" unique_id=556907238]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.098736, 30.65379, -30.23706)
-
-[node name="OmniLight3D3" type="OmniLight3D" parent="Cabin" unique_id=575644010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.00778, 31.140808, -30.109613)
-
-[node name="OmniLight3D4" type="OmniLight3D" parent="Cabin" unique_id=467262552]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.38339, -0.08376503, -29.308979)
-
-[node name="OmniLight3D5" type="OmniLight3D" parent="Cabin" unique_id=440918506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.102165, 2.4336023, 17.428263)
-
-[node name="OmniLight3D8" type="OmniLight3D" parent="Cabin" unique_id=411158003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.000668, 2.4336023, -76.414055)
-
-[node name="OmniLight3D6" type="OmniLight3D" parent="Cabin" unique_id=1776554115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130.31573, 3.2914734, -29.20845)
-
-[node name="OmniLight3D7" type="OmniLight3D" parent="Cabin" unique_id=1372116614]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.353966, -1.4869261, -76.327385)
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="Cabin" unique_id=271681745]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.20617, 30.640175, -18.021713)
 
 [node name="Desk" parent="Cabin" unique_id=1825158107 instance=ExtResource("19_0jha8")]
 transform = Transform3D(1.954712, 0, 0, 0, 1.954712, 0, 0, 0, 1.954712, -45.201473, 27.751938, -31.922083)
@@ -197,11 +226,47 @@ transform = Transform3D(1.1920929e-07, 0, 1, 0, 1, 0, -1, 0, 1.1920929e-07, 128.
 [node name="Tower5" parent="Cabin" unique_id=1390856924 instance=ExtResource("22_sx55e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.480545, -1.0201524, 15.853716)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=714653461]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 107.060646, 0)
-light_color = Color(0.67133796, 0.7630899, 0.92055434, 1)
-light_energy = 0.02
-shadow_enabled = true
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1584650180]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=203580310]
-environment = SubResource("Environment_mepm0")
+[node name="MainInterface" parent="." unique_id=645108390 instance=ExtResource("25_dhcxm")]
+
+[node name="Crosshair" parent="." unique_id=1790323628 instance=ExtResource("24_mepm0")]
+
+[node name="Book" parent="." unique_id=2068942708 instance=ExtResource("26_dhcxm")]
+
+[node name="Low Poly Somni" parent="." unique_id=1320108463 instance=ExtResource("28_avgur")]
+transform = Transform3D(0.4419586, 0, -1.4334129, 0, 1.5, 0, 1.4334129, 0, 0.4419586, 63.568974, -6.400151, -20.786785)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=749882527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.575325, 32.898376, 15.435316)
+stream = ExtResource("29_4iyt5")
+autoplay = true
+max_distance = 300.0
+attenuation_filter_cutoff_hz = 20500.0
+script = ExtResource("34_kwhl1")
+wind = ExtResource("29_4iyt5")
+somni_ambient = ExtResource("35_wcycj")
+
+[node name="Moon" type="Sprite3D" parent="." unique_id=134749131]
+transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, -5, 0, 5, -2.1855695e-07, 82.65353, 127.51915, -54.31194)
+billboard = 1
+texture = ExtResource("32_ptf1r")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Moon" unique_id=199034926]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=90235749]
+transform = Transform3D(0.43814248, 0.8339059, -0.3356071, -0.30352774, -0.2141758, -0.9284394, -0.84611005, 0.5086549, 0.15927404, 76.91623, 113.73293, -50.2901)
+
+[editable path="Player"]
+[editable path="Cabin/Data"]
+[editable path="Cabin/Tower"]
+[editable path="Cabin/Tower2"]
+[editable path="Cabin/Tower3"]
+[editable path="Cabin/Tower4"]
+[editable path="Cabin/Tower5"]

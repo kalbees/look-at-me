@@ -1,8 +1,25 @@
 [gd_resource type="Resource" script_class="DayEvents" format=3 uid="uid://c0vvivkl1altc"]
 
+[ext_resource type="AudioStream" uid="uid://drytmasergtw1" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 1.wav" id="1_1jxrk"]
 [ext_resource type="Script" uid="uid://cwfq274hrxpfs" path="res://Systems/Resources/day_events.gd" id="1_p1hva"]
+[ext_resource type="AudioStream" uid="uid://bi6y20f5xfl6l" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 2.wav" id="2_txl2m"]
+[ext_resource type="AudioStream" uid="uid://bv73bcn7nlenb" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 3.wav" id="3_n88qi"]
+[ext_resource type="AudioStream" uid="uid://c5nfmrrnp15ww" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 4.wav" id="4_y6uuk"]
+[ext_resource type="AudioStream" uid="uid://7w2efqm800e6" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 5.wav" id="5_buj7f"]
+[ext_resource type="AudioStream" uid="uid://5nlnisdp1qf6" path="res://Assets/Sounds/Somni Lines/The lake/The lake 6.wav" id="6_ju6xl"]
+[ext_resource type="AudioStream" uid="uid://yo4paxu63j5k" path="res://Assets/Sounds/Somni Lines/The lake/The lake 7.wav" id="7_8gkv8"]
+[ext_resource type="AudioStream" uid="uid://c1bvi5141jgm4" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 1.wav" id="8_r2sqg"]
+[ext_resource type="AudioStream" uid="uid://csmma7e68ic1j" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 2.wav" id="9_s64ur"]
+[ext_resource type="AudioStream" uid="uid://konanc7mw86o" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 3.wav" id="10_m4j05"]
+[ext_resource type="AudioStream" uid="uid://08gh4l2q65n2" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 4.wav" id="11_63u3d"]
+[ext_resource type="AudioStream" uid="uid://vw84xu2kboqs" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 5.wav" id="12_8ndxb"]
+[ext_resource type="AudioStream" uid="uid://es6ojvexq8d1" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 6.wav" id="13_gh3na"]
+[ext_resource type="AudioStream" uid="uid://crd7r7by7scmu" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 7.wav" id="14_vdlv2"]
 
 [resource]
 script = ExtResource("1_p1hva")
 day_num = 8
+tower_repaired_statuses = Array[bool]([false, false, false, false, true])
+has_somni_audio = true
+audio_pool = Array[AudioStream]([ExtResource("1_1jxrk"), ExtResource("2_txl2m"), ExtResource("3_n88qi"), ExtResource("4_y6uuk"), ExtResource("5_buj7f"), ExtResource("6_ju6xl"), ExtResource("7_8gkv8"), ExtResource("8_r2sqg"), ExtResource("9_s64ur"), ExtResource("10_m4j05"), ExtResource("11_63u3d"), ExtResource("12_8ndxb"), ExtResource("13_gh3na"), ExtResource("14_vdlv2")])
 metadata/_custom_type_script = "uid://cwfq274hrxpfs"

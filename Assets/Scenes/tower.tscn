@@ -116,6 +116,16 @@ debug_color = Color(0.9098039, 0, 0.73333335, 1)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Lever/Lever" index="1" unique_id=657068141]
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Orb" parent_id_path=PackedInt32Array(1381171959) index="0" unique_id=498396681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.490174, 0)
+light_color = Color(1, 1, 0.7882353, 1)
+light_energy = 10.0
+light_indirect_energy = 4.0
+light_volumetric_fog_energy = 2.0
+distance_fade_enabled = true
+omni_range = 20.0
+omni_attenuation = 4.0
+
 [node name="TowerPanel" type="Area3D" parent="Panel" parent_id_path=PackedInt32Array(692348320) index="0" unique_id=1340963632 node_paths=PackedStringArray("mesh", "collision", "audio_stream", "screws")]
 script = ExtResource("3_pvohj")
 mesh = NodePath("..")
@@ -312,3 +322,12 @@ debug_color = Color(0.1031192, 0.64755267, 0, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5502737, 0)
 shape = SubResource("BoxShape3D_d0u6y")
 debug_color = Color(0.68836224, 0.29073796, 1, 0.41960785)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="21" unique_id=2001927455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0519166, 0.08271274)
+light_color = Color(1, 1, 0.22745098, 1)
+light_energy = 4.759
+light_size = 0.915
+light_specular = 0.0
+omni_range = 0.4
+omni_attenuation = 0.0

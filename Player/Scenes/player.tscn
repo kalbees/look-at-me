@@ -1,10 +1,33 @@
 [gd_scene format=3 uid="uid://r6k666jb8tc"]
 
 [ext_resource type="Script" uid="uid://c0ne3ypql1oog" path="res://Player/Scripts/player.gd" id="1_i823h"]
+[ext_resource type="AudioStream" uid="uid://1qu47akvkgcn" path="res://Assets/Sounds/Steps/wood step.ogg" id="2_2hb64"]
 [ext_resource type="Script" uid="uid://ce38stduoj4ca" path="res://Player/Scripts/whispers.gd" id="2_vov0p"]
 [ext_resource type="Texture2D" uid="uid://b2mvgsx7bgukq" path="res://Assets/Textures/sedi_shadow.png" id="3_52sos"]
+[ext_resource type="AudioStream" uid="uid://b1a05laevsfov" path="res://Assets/Sounds/Steps/step crack ice.ogg" id="3_qsune"]
 [ext_resource type="Texture2D" uid="uid://cajsj5yhue5je" path="res://Assets/Textures/sedi_shadow2.png" id="4_bw35f"]
 [ext_resource type="Texture2D" uid="uid://n7y7xmn2kka4" path="res://Assets/Textures/sedi_shadow3.png" id="5_xwb2w"]
+[ext_resource type="AudioStream" uid="uid://d35fnw0tqn3gf" path="res://Assets/Sounds/Steps/snow step.ogg" id="6_xwb2w"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xwb2w"]
+random_pitch = 1.0625274
+streams_count = 1
+stream_0/stream = ExtResource("2_2hb64")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qo0kk"]
+random_pitch = 1.0625274
+streams_count = 1
+stream_0/stream = ExtResource("3_qsune")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2hb64"]
+random_pitch = 1.0625274
+streams_count = 1
+stream_0/stream = ExtResource("6_xwb2w")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qsune"]
+random_pitch = 1.0625274
+streams_count = 1
+stream_0/stream = ExtResource("2_2hb64")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
@@ -47,7 +70,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Player" type="CharacterBody3D" unique_id=259282468 node_paths=PackedStringArray("head", "camera", "ray", "shadow", "other_shadow", "shadow_marker") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=259282468 node_paths=PackedStringArray("head", "camera", "ray", "shadow", "other_shadow", "shadow_marker", "footsteps", "material_ray") groups=["player"]]
 script = ExtResource("1_i823h")
 head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
@@ -55,6 +78,14 @@ ray = NodePath("Head/Camera3D/RayCast3D")
 shadow = NodePath("Marker3D/AnimatedSprite3D")
 other_shadow = NodePath("Marker3D/AnimatedSprite3D2")
 shadow_marker = NodePath("Marker3D")
+footsteps = NodePath("Footsteps")
+material_ray = NodePath("MaterialRay")
+surface_streams = Dictionary[String, AudioStreamRandomizer]({
+"cabin": SubResource("AudioStreamRandomizer_xwb2w"),
+"lake": SubResource("AudioStreamRandomizer_qo0kk"),
+"snow": SubResource("AudioStreamRandomizer_2hb64")
+})
+default_stream = SubResource("AudioStreamRandomizer_qsune")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=371406036]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -71,6 +102,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64792657, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1179197398]
 target_position = Vector3(0, 0, -2)
+collision_mask = 9
+hit_from_inside = true
 collide_with_areas = true
 
 [node name="Whispers" type="Node3D" parent="." unique_id=367743508 node_paths=PackedStringArray("audio_stream", "timer", "player")]
@@ -108,3 +141,18 @@ shaded = true
 alpha_cut = 1
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"walk"
+frame_progress = 0.48291048
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=504756866]
+light_color = Color(1, 0.9670735, 0.7928489, 1)
+light_indirect_energy = 0.5
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 4.0
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="." unique_id=1276948897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0028601, 0)
+
+[node name="MaterialRay" type="RayCast3D" parent="." unique_id=573434294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.81203985, 0)

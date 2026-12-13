@@ -30,7 +30,7 @@ func _ready() -> void:
 	timer.one_shot = true
 	timer.timeout.connect(play_random_sound)
 	timer.start(get_random_time())
-
+	SignalBus.change_replay_time.connect(set_whisper_frequency)
 	
 func play_random_sound() -> void: 
 	if audio_pool.is_empty():
@@ -63,3 +63,7 @@ func get_random_position() -> Vector3:
 
 func get_random_time() -> float: 
 	return randf_range(min_replay_time, max_replay_time)
+
+func set_whisper_frequency(min_freq, max_freq) -> void: 
+	min_replay_time = min_freq 
+	max_replay_time = max_freq
