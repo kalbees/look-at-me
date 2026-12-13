@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://bgouum8axwv3q" path="res://Assets/Sounds/Data/select.ogg" id="2_xbdry"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_57qmd"]

@@ -94,9 +94,8 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ajvdo")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18kq5"]
+shading_mode = 0
 albedo_texture = ExtResource("2_ajvdo")
-emission = Color(0, 0.29803923, 0, 1)
-emission_on_uv2 = true
 uv1_scale = Vector3(0.65, 0.65, 0.65)
 uv1_offset = Vector3(0, 0.03, 0.505)
 uv1_triplanar = true
@@ -302,6 +301,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5qu18")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ajvdo"]
+shading_mode = 0
 albedo_texture = ExtResource("6_18kq5")
 uv1_scale = Vector3(0.785, 0.785, 0.785)
 uv1_offset = Vector3(0, -0.37, 0.285)
@@ -336,8 +336,24 @@ metadata/_custom_type_script = "uid://d1n78yj1h7rme"
 [node name="DataButton" parent="computer/Computer Screen" unique_id=352376380 instance=ExtResource("4_0poun")]
 transform = Transform3D(1.0638298, 0, 0, 0, 1.0638298, 0, 0, 0, 1.0638298, 0.6758327, 0.6334694, 0)
 
+[node name="Computer Glow" type="AreaLight3D" parent="computer" unique_id=1122070583]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.65266854, 0.59642756, 0)
+light_color = Color(0, 0.9989807, 0, 1)
+light_energy = 0.09
+area_range = 0.674
+area_attenuation = 0.905
+area_size = Vector2(1.415, 1.055)
+
+[node name="Computer Light" type="OmniLight3D" parent="computer" unique_id=142247736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.129315, 0.5895007, -0.008475989)
+light_color = Color(0.4318654, 1, 0.4006564, 1)
+light_energy = 0.211
+shadow_enabled = true
+shadow_blur = 7.373
+omni_range = 0.49853164
+
 [node name="Radar" type="Node3D" parent="." unique_id=1136335024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0665412)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054845154, -2.0665412)
 
 [node name="Button" type="MeshInstance3D" parent="Radar" unique_id=1764054880]
 transform = Transform3D(0.014967321, 0, 0, 0, 0.036141694, 0, 0, 0, 0.036141694, 0.83506113, -0.8810745, 0.664082)
@@ -406,6 +422,20 @@ transform = Transform3D(-3.0908616e-08, 3.0908616e-08, 1, 0.7071067, 0.7071067, 
 
 [node name="TowerEntry5" parent="Radar/Screen" unique_id=1213750838 instance=ExtResource("7_57rm8")]
 transform = Transform3D(-3.0908616e-08, 3.0908616e-08, 1, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, -4.371139e-08, 0.7670322, -0.6080363, 0.2836523)
+
+[node name="Radar Glow" type="AreaLight3D" parent="Radar" unique_id=1872976591]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.77944124, -0.17574468, 0.27905977)
+light_volumetric_fog_energy = 3.351
+area_range = 0.373
+area_attenuation = 1.379
+area_size = Vector2(1.09, 1.165)
+
+[node name="Radar Light" type="OmniLight3D" parent="Radar" unique_id=640968862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3332355, -0.172647, 0.26173103)
+light_energy = 0.059
+shadow_enabled = true
+shadow_blur = 7.373
+omni_range = 0.61081505
 
 [node name="DataManager" type="Node3D" parent="." unique_id=256094448 node_paths=PackedStringArray("monitor", "calibrate", "puzzle")]
 script = ExtResource("5_wlpsy")

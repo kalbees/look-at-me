@@ -25,4 +25,5 @@ func select_reading() -> void:
 	# Turn the selected reading green 
 	var green_mat = StandardMaterial3D.new()
 	green_mat.albedo_color = Color.GREEN 
+	green_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mesh.material_override = green_mat

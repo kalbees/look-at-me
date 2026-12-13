@@ -29,8 +29,10 @@ func calibrate_tower() -> void:
 
 	is_calibrated = true
 	var green_mat = get_active_material(0).duplicate() as StandardMaterial3D
+	var glow = $OmniLight3D
 	green_mat.albedo_color = Color.GREEN
 	material_override = green_mat
+	glow.light_color = Color.GREEN
 
 func determine_if_calibrated() -> bool:
 	if randf() < 0.5:

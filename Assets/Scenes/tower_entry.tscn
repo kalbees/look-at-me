@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://dmo1oc1cd0rnw" path="res://Shaders/interaction_outline.gdshader" id="2_rs5il"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t3jvp"]
+shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
@@ -22,3 +23,10 @@ mesh = SubResource("BoxMesh_g4v7s")
 script = ExtResource("1_sse4d")
 selection_shader = SubResource("ShaderMaterial_rs5il")
 metadata/_custom_type_script = "uid://u0uuyqc680dh"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=861396355]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0.05317676)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.059
+shadow_enabled = true
+omni_range = 0.3629115

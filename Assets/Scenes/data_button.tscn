@@ -8,6 +8,7 @@
 size = Vector3(0.18, 0.555, 1.06)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+shading_mode = 0
 albedo_texture = ExtResource("2_y6mk1")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yf5fn"]
