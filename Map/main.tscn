@@ -131,21 +131,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.098736, 30.65379, -30.237
 [node name="OmniLight3D3" type="OmniLight3D" parent="Cabin" unique_id=575644010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.00778, 31.140808, -30.109613)
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="Cabin" unique_id=467262552]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.38339, -0.08376503, -29.308979)
-
-[node name="OmniLight3D5" type="OmniLight3D" parent="Cabin" unique_id=440918506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.102165, 2.4336023, 17.428263)
-
-[node name="OmniLight3D8" type="OmniLight3D" parent="Cabin" unique_id=411158003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.000668, 2.4336023, -76.414055)
-
-[node name="OmniLight3D6" type="OmniLight3D" parent="Cabin" unique_id=1776554115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130.31573, 3.2914734, -29.20845)
-
-[node name="OmniLight3D7" type="OmniLight3D" parent="Cabin" unique_id=1372116614]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.353966, -1.4869261, -76.327385)
-
 [node name="OmniLight3D2" type="OmniLight3D" parent="Cabin" unique_id=271681745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.20617, 30.640175, -18.021713)
 
