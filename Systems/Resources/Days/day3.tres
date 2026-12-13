@@ -1,8 +1,26 @@
 [gd_resource type="Resource" script_class="DayEvents" format=3 uid="uid://bl8yn1ui66dlp"]
 
 [ext_resource type="Script" uid="uid://cwfq274hrxpfs" path="res://Systems/Resources/day_events.gd" id="1_ttcgd"]
+[ext_resource type="AudioStream" uid="uid://it6o2vfk7mjg" path="res://Assets/Sounds/Somni Lines/Hey/Hey 1.wav" id="1_uerj6"]
+[ext_resource type="AudioStream" uid="uid://c84tn0iq3jouh" path="res://Assets/Sounds/Somni Lines/Hey/Hey 2.wav" id="2_o2uij"]
+[ext_resource type="AudioStream" uid="uid://cr0iwxcj8jvue" path="res://Assets/Sounds/Somni Lines/Hey/Hey 3.wav" id="3_n2s22"]
+[ext_resource type="AudioStream" uid="uid://bm3tlwhjhogso" path="res://Assets/Sounds/Somni Lines/Hey/Hey 4.wav" id="4_25j18"]
+[ext_resource type="AudioStream" uid="uid://chn4vsfb5jtvf" path="res://Assets/Sounds/Somni Lines/Hey/Hey 5.wav" id="5_r1yg7"]
+[ext_resource type="AudioStream" uid="uid://dkti47i41rgj5" path="res://Assets/Sounds/Somni Lines/Hey/Hey 6.wav" id="6_f5q2t"]
+[ext_resource type="AudioStream" uid="uid://cwbggu7k3jo87" path="res://Assets/Sounds/Somni Lines/Hey/Hey 7.wav" id="7_4n4i3"]
+[ext_resource type="AudioStream" uid="uid://dthjfe0qs275e" path="res://Assets/Sounds/Somni Lines/Hey/Hey 8.wav" id="8_0xn1s"]
+[ext_resource type="AudioStream" uid="uid://cojxacwkyxi5d" path="res://Assets/Sounds/Somni Lines/Hi/Hi 1.wav" id="9_asqvd"]
+[ext_resource type="AudioStream" uid="uid://b4fd324d4ciw2" path="res://Assets/Sounds/Somni Lines/Hi/Hi 2.wav" id="10_js0es"]
+[ext_resource type="AudioStream" uid="uid://bf4msqbuwlj07" path="res://Assets/Sounds/Somni Lines/Hi/Hi 3.wav" id="11_1cw0h"]
+[ext_resource type="AudioStream" uid="uid://cwg2rh24r2etv" path="res://Assets/Sounds/Somni Lines/Hi/Hi 4.wav" id="12_8mun2"]
+[ext_resource type="AudioStream" uid="uid://caxst6dlnxxtu" path="res://Assets/Sounds/Somni Lines/Hi/Hi 5.wav" id="13_cujv3"]
+[ext_resource type="AudioStream" uid="uid://bsl0uvyhi28rg" path="res://Assets/Sounds/Somni Lines/Hi/Hi 6.wav" id="14_vbfu8"]
+[ext_resource type="AudioStream" uid="uid://dsokcuo218swt" path="res://Assets/Sounds/Somni Lines/Hi/Hi 7.wav" id="15_03cn2"]
+[ext_resource type="AudioStream" uid="uid://ck8nw5ibuck4y" path="res://Assets/Sounds/Somni Lines/Hi/Hi 8.wav" id="16_ci70w"]
 
 [resource]
 script = ExtResource("1_ttcgd")
 day_num = 3
+tower_repaired_statuses = Array[bool]([true, false, false, false, false])
+audio_pool = Array[AudioStream]([ExtResource("1_uerj6"), ExtResource("2_o2uij"), ExtResource("3_n2s22"), ExtResource("4_25j18"), ExtResource("5_r1yg7"), ExtResource("6_f5q2t"), ExtResource("7_4n4i3"), ExtResource("8_0xn1s"), ExtResource("9_asqvd"), ExtResource("10_js0es"), ExtResource("11_1cw0h"), ExtResource("12_8mun2"), ExtResource("13_cujv3"), ExtResource("14_vbfu8"), ExtResource("15_03cn2"), ExtResource("16_ci70w")])
 metadata/_custom_type_script = "uid://cwfq274hrxpfs"

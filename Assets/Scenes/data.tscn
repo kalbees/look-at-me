@@ -336,6 +336,13 @@ metadata/_custom_type_script = "uid://d1n78yj1h7rme"
 [node name="DataButton" parent="computer/Computer Screen" unique_id=352376380 instance=ExtResource("4_0poun")]
 transform = Transform3D(1.0638298, 0, 0, 0, 1.0638298, 0, 0, 0, 1.0638298, 0.6758327, 0.6334694, 0)
 
+[node name="AreaLight3D" type="AreaLight3D" parent="computer" unique_id=1566343657]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.7401875, 0.605037, 0.024703681)
+light_color = Color(0, 1, 0, 1)
+light_energy = 2.0
+area_range = 0.45
+area_size = Vector2(1.405, 1)
+
 [node name="Radar" type="Node3D" parent="." unique_id=1136335024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0665412)
 
@@ -406,6 +413,12 @@ transform = Transform3D(-3.0908616e-08, 3.0908616e-08, 1, 0.7071067, 0.7071067, 
 
 [node name="TowerEntry5" parent="Radar/Screen" unique_id=1213750838 instance=ExtResource("7_57rm8")]
 transform = Transform3D(-3.0908616e-08, 3.0908616e-08, 1, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, -4.371139e-08, 0.7670322, -0.6080363, 0.2836523)
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Radar" unique_id=842524320]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8414953, -0.15910341, 0.28609478)
+light_energy = 2.0
+area_range = 1.0
+area_size = Vector2(1.125, 1.125)
 
 [node name="DataManager" type="Node3D" parent="." unique_id=256094448 node_paths=PackedStringArray("monitor", "calibrate", "puzzle")]
 script = ExtResource("5_wlpsy")

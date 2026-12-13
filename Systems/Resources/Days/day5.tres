@@ -5,4 +5,6 @@
 [resource]
 script = ExtResource("1_sxeip")
 day_num = 5
+tower_repaired_statuses = Array[bool]([false, false, true, false, false])
+somni_present = true
 metadata/_custom_type_script = "uid://cwfq274hrxpfs"

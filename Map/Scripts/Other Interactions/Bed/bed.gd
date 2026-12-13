@@ -9,7 +9,8 @@ func _ready() -> void:
 	SignalBus.day_started.connect(set_bed_stats)
 
 func interact() -> void: 
-	if not can_sleep:
+	if not can_sleep or not DayManager.can_end_day:
+		SignalBus.thought.emit("I'm not done with my work for today.")
 		return
 	
 	# Fade to black transition
@@ -23,3 +24,9 @@ func set_bed_interactable() -> void:
 
 func set_bed_stats(day) -> void: 
 	curr_day = day.day_num
+	can_sleep = false 
+
+func get_interaction_text() -> String:
+	if can_sleep and DayManager.can_end_day and not DayManager.transitioning:
+		return "[i]Press [E] to sleep.[/i]"
+	return "I still have work to do."

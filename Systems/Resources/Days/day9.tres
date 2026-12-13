@@ -1,8 +1,33 @@
 [gd_resource type="Resource" script_class="DayEvents" format=3 uid="uid://1j6hbi0ss7s1"]
 
+[ext_resource type="AudioStream" uid="uid://drytmasergtw1" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 1.wav" id="1_1sfoe"]
 [ext_resource type="Script" uid="uid://cwfq274hrxpfs" path="res://Systems/Resources/day_events.gd" id="1_gt7te"]
+[ext_resource type="AudioStream" uid="uid://bi6y20f5xfl6l" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 2.wav" id="2_lbwvo"]
+[ext_resource type="AudioStream" uid="uid://bv73bcn7nlenb" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 3.wav" id="3_kixtp"]
+[ext_resource type="AudioStream" uid="uid://c5nfmrrnp15ww" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 4.wav" id="4_1hxf0"]
+[ext_resource type="AudioStream" uid="uid://7w2efqm800e6" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 5.wav" id="5_w0ggw"]
+[ext_resource type="AudioStream" uid="uid://5nlnisdp1qf6" path="res://Assets/Sounds/Somni Lines/The lake/The lake 6.wav" id="6_r74sn"]
+[ext_resource type="AudioStream" uid="uid://yo4paxu63j5k" path="res://Assets/Sounds/Somni Lines/The lake/The lake 7.wav" id="7_8jq41"]
+[ext_resource type="AudioStream" uid="uid://c1bvi5141jgm4" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 1.wav" id="8_okqt5"]
+[ext_resource type="AudioStream" uid="uid://csmma7e68ic1j" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 2.wav" id="9_3ohxy"]
+[ext_resource type="AudioStream" uid="uid://konanc7mw86o" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 3.wav" id="10_isfr4"]
+[ext_resource type="AudioStream" uid="uid://08gh4l2q65n2" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 4.wav" id="11_u5hsj"]
+[ext_resource type="AudioStream" uid="uid://vw84xu2kboqs" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 5.wav" id="12_inxwc"]
+[ext_resource type="AudioStream" uid="uid://es6ojvexq8d1" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 6.wav" id="13_twd4j"]
+[ext_resource type="AudioStream" uid="uid://crd7r7by7scmu" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 7.wav" id="14_c51v1"]
+[ext_resource type="AudioStream" uid="uid://bdirfroes16u5" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 1.wav" id="15_3ohxy"]
+[ext_resource type="AudioStream" uid="uid://bjqqs0xskvig7" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 2.wav" id="16_isfr4"]
+[ext_resource type="AudioStream" uid="uid://cb5p3xd1ty5kn" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 3.wav" id="17_u5hsj"]
+[ext_resource type="AudioStream" uid="uid://cjawwu5ouvsss" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 4.wav" id="18_inxwc"]
+[ext_resource type="AudioStream" uid="uid://vhh7d0muuyp6" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 5.wav" id="19_twd4j"]
+[ext_resource type="AudioStream" uid="uid://qjx335bdvce3" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 6.wav" id="20_c51v1"]
+[ext_resource type="AudioStream" uid="uid://d21omx6b6p7ju" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 7.wav" id="21_bfg5v"]
+[ext_resource type="AudioStream" uid="uid://dluw7v65rugyb" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 8.wav" id="22_o3n2h"]
 
 [resource]
 script = ExtResource("1_gt7te")
 day_num = 9
+tower_repaired_statuses = Array[bool]([false, false, false, false, false])
+has_somni_audio = true
+audio_pool = Array[AudioStream]([ExtResource("1_1sfoe"), ExtResource("2_lbwvo"), ExtResource("3_kixtp"), ExtResource("4_1hxf0"), ExtResource("5_w0ggw"), ExtResource("6_r74sn"), ExtResource("7_8jq41"), ExtResource("8_okqt5"), ExtResource("9_3ohxy"), ExtResource("10_isfr4"), ExtResource("11_u5hsj"), ExtResource("12_inxwc"), ExtResource("13_twd4j"), ExtResource("14_c51v1"), ExtResource("15_3ohxy"), ExtResource("16_isfr4"), ExtResource("17_u5hsj"), ExtResource("18_inxwc"), ExtResource("19_twd4j"), ExtResource("20_c51v1"), ExtResource("21_bfg5v"), ExtResource("22_o3n2h")])
 metadata/_custom_type_script = "uid://cwfq274hrxpfs"

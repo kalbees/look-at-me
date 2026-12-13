@@ -5,4 +5,6 @@
 [resource]
 script = ExtResource("1_nkn3l")
 day_num = 1
+tutorial_present = true
+tower_repaired_statuses = Array[bool]([true, false, true, false, false])
 metadata/_custom_type_script = "uid://cwfq274hrxpfs"
