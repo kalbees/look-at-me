@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c2wgo8d0kpsdl"]
+
+[ext_resource type="Script" uid="uid://xu44ofptrpfx" path="res://UI/Scripts/title_screen.gd" id="1_lglgw"]
+[ext_resource type="PackedScene" uid="uid://r42xcbm3iruf" path="res://Map/main.tscn" id="2_32kno"]
+[ext_resource type="Texture2D" uid="uid://c0m0oyfbpt03q" path="res://Assets/Textures/look_at_me.png" id="2_pfk6h"]
+[ext_resource type="FontFile" uid="uid://dr8iy35jigox4" path="res://UI/Fonts/OldStandardTT-Bold.ttf" id="3_4ap76"]
+[ext_resource type="FontFile" uid="uid://dq100rv2gt8nc" path="res://UI/Fonts/OldStandardTT-Regular.ttf" id="4_32kno"]
+
+[node name="TitleScreen" type="Control" unique_id=263999123]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lglgw")
+main_scene = ExtResource("2_32kno")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=561647851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pfk6h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1885609474]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 508
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=706090996]
+layout_mode = 2
+theme_override_constants/margin_top = 261
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/MarginContainer" unique_id=773575271]
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("3_4ap76")
+theme_override_font_sizes/normal_font_size = 120
+text = "LOOK AT ME"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1401363392]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_32kno")
+theme_override_font_sizes/font_size = 48
+text = "New Game"
+flat = true
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
