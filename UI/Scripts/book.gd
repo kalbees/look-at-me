@@ -18,7 +18,7 @@ var in_cutscene: bool = false
 func _ready() -> void:
 	hide()
 
-	SignalBus.puzzle_solved.connect(update_progress)
+	SignalBus.progress_changed.connect(update_progress)
 	SignalBus.puzzle_status.connect(set_puzzle_status)
 	SignalBus.fade_start.connect(on_fade_start)
 	SignalBus.fade_end.connect(on_fade_end)
@@ -26,10 +26,10 @@ func _ready() -> void:
 	SignalBus.cutscene_not_playing.connect(on_cutscene_end)
 	progress.bbcode_enabled = true
 	notes.bbcode_enabled = true
-	update_progress(PuzzleManager.new())
+	update_progress()
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed("book") or event.is_echo():
+	if not event.is_action_pressed("book"):
 		return
 	if in_puzzle or fading or in_cutscene or DayManager.transitioning:
 		return
@@ -66,18 +66,29 @@ func on_cutscene_start() -> void:
 func on_cutscene_end() -> void:
 	in_cutscene = false
 
-func update_progress(puzzle) -> void:
-	# Update tracking variables
-	if puzzle is TowerManager:
-		num_towers_fixed = clampi(num_towers_fixed + 1, 0, MAX_NUM_TOWERS)
-	elif puzzle is DataManager:
-		data_sent = true
-	elif puzzle is GeneratorManager:
-		generator_fixed = true
+func update_progress() -> void:
+	# Update tracking variables 
+	num_towers_fixed = 0
+	data_sent = false
+	generator_fixed = false
+
+	for tower in DayManager.towers:
+		if is_instance_valid(tower) and tower.puzzle in DayManager.completed_puzzles:
+			num_towers_fixed += 1
+
+	for manager in DayManager.other_puzzles:
+		if not is_instance_valid(manager):
+			continue
+		if manager.puzzle not in DayManager.completed_puzzles:
+			continue
+		if manager is DataManager:
+			data_sent = true
+		elif manager is GeneratorManager:
+			generator_fixed = true
 
 	# Update text content
 	progress.text = ""
-	progress.text = "Towers fixed: {num_towers_fixed}/5\n".format({"num_towers_fixed": num_towers_fixed})
+	progress.text = "Towers fixed: %d/%d\n" % [num_towers_fixed, DayManager.towers.size() if DayManager.day_ready else MAX_NUM_TOWERS]
 	if data_sent:
 		progress.append_text("Data sent\n")
 	else:

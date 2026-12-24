@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://pkanrmxivr1u"
 path.s3tc="res://.godot/imported/white_circle.png-c7a19cabe8a48763c816a45e6e2900cc.s3tc.ctex"
+path.etc2="res://.godot/imported/white_circle.png-c7a19cabe8a48763c816a45e6e2900cc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/white_circle.png"
-dest_files=["res://.godot/imported/white_circle.png-c7a19cabe8a48763c816a45e6e2900cc.s3tc.ctex"]
+dest_files=["res://.godot/imported/white_circle.png-c7a19cabe8a48763c816a45e6e2900cc.s3tc.ctex", "res://.godot/imported/white_circle.png-c7a19cabe8a48763c816a45e6e2900cc.etc2.ctex"]
 
 [params]
 
