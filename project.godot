@@ -40,6 +40,7 @@ enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")
 
 folder_colors={
 "res://Autoloads/": "red",
+"res://Git Hates Me/": "yellow",
 "res://Map/": "green",
 "res://Player/": "blue",
 "res://Shaders/": "pink",
@@ -116,3 +117,4 @@ book={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

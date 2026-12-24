@@ -28,6 +28,8 @@ var in_puzzle: bool = false
 var fading: bool = false
 var in_cutscene: bool = false
 
+const LAKE_THOUGHTS = ["I don't care.", "It doesn't matter anymore.", "I need to go to the lake.", "No one's going to care.", "I'm going to the lake."]
+
 var _last_collider = null
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func _ready() -> void:
 	SignalBus.fade_end.connect(on_fade_end)
 	SignalBus.cutscene_playing.connect(on_cutscene_start)
 	SignalBus.cutscene_not_playing.connect(on_cutscene_end)
+	SignalBus.change_player_movement.connect(change_speed)
 	update_shadow_position()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -73,18 +76,29 @@ func _physics_process(delta: float) -> void:
 
 	# Handle raycast
 	var curr_collider = ray.get_collider() if ray.is_colliding() else null
-	if not (curr_collider is PuzzleInteractionArea or curr_collider is InteractionArea):
+	var looking_at_lake: bool = is_instance_valid(curr_collider) and curr_collider.is_in_group("restricted_lake")
+	if not (curr_collider is PuzzleInteractionArea or curr_collider is InteractionArea or looking_at_lake):
 		curr_collider = null
 
-	if not in_puzzle and curr_collider != _last_collider:
+	if DayManager.lake_time:
+		if _last_collider != null:
+			_last_collider = null
+			SignalBus.stop_interact_hover.emit()
+	elif not in_puzzle and curr_collider != _last_collider:
 		_last_collider = curr_collider
-		if is_instance_valid(curr_collider):
+		if looking_at_lake:
+			SignalBus.stop_interact_hover.emit()
+			SignalBus.thought.emit("I'm not allowed to go there.")
+		elif is_instance_valid(curr_collider):
 			SignalBus.can_interact_hover.emit(curr_collider)
 		else:
 			SignalBus.stop_interact_hover.emit()
 
 	if not in_puzzle and Input.is_action_just_pressed("interact"):
-		if curr_collider is PuzzleInteractionArea:
+		if DayManager.lake_time:
+			if is_instance_valid(curr_collider):
+				SignalBus.thought.emit("[shake rate=20.0 level=5 connected=1]" + LAKE_THOUGHTS.pick_random() + "[/shake]")
+		elif curr_collider is PuzzleInteractionArea:
 			curr_collider.interact(self)
 		elif curr_collider is InteractionArea:
 			curr_collider.interact()
@@ -202,4 +216,8 @@ func get_surface_audio() -> AudioStreamRandomizer:
 					return surface_streams["cabin"]
 				if collider.is_in_group("lake"):
 					return surface_streams["lake"]
-	return default_stream 
+	return default_stream
+
+func change_speed(speed) -> void:
+	walk_speed = speed
+	run_speed = speed 

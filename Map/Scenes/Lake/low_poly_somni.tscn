@@ -1,5 +1,13 @@
 [gd_scene format=4 uid="uid://dfrqayf8o46kk"]
 
+[ext_resource type="Shader" uid="uid://dmo1oc1cd0rnw" path="res://Shaders/interaction_outline.gdshader" id="1_hq6lj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_85cc1"]
+render_priority = 0
+shader = ExtResource("1_hq6lj")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 0.10000000475000001
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6q76g"]
 resource_name = "Material"
 vertex_color_use_as_albedo = true
@@ -113,7 +121,7 @@ bind/26/pose = Transform3D(-5.922223e-09, 0.9999987, -2.9802177e-08, -1, -5.9230
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ckkkj"]
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [node name="Low Poly Somni" type="Node3D" unique_id=1320108463]
 
@@ -375,6 +383,7 @@ bones/35/rotation = Quaternion(0, 0, 0, 1)
 bones/35/scale = Vector3(1, 1, 1)
 
 [node name="Cube" type="MeshInstance3D" parent="metarig/Skeleton3D" unique_id=1423662555]
+material_overlay = SubResource("ShaderMaterial_85cc1")
 mesh = SubResource("ArrayMesh_kyl0b")
 skin = SubResource("Skin_nh5t2")
 skeleton = NodePath("..")

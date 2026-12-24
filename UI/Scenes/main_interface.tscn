@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://cx5xn6op8w8m6" path="res://UI/Fonts/Pixel Times Bold.ttf" id="2_fv3me"]
 [ext_resource type="FontFile" uid="uid://csnodvqsanrsg" path="res://UI/Fonts/Pixel Times.ttf" id="3_857yj"]
 [ext_resource type="Script" uid="uid://k8ywuocrogbj" path="res://UI/Scripts/label_text.gd" id="4_vonsa"]
+[ext_resource type="Script" uid="uid://bdrxr25ualq7b" path="res://UI/Scripts/day_label.gd" id="5_hmknt"]
 
 [sub_resource type="FontVariation" id="FontVariation_yf5fn"]
 base_font = ExtResource("2_fv3me")
@@ -89,7 +90,7 @@ vertical_alignment = 1
 script = ExtResource("4_vonsa")
 
 [node name="MarginContainer3" type="MarginContainer" parent="." unique_id=88460712]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -115,3 +116,4 @@ theme_override_font_sizes/normal_font_size = 25
 text = "Day 1"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("5_hmknt")

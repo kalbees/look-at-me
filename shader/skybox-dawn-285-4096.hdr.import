@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu33rtfnfnyx7"
 path.bptc="res://.godot/imported/skybox-dawn-285-4096.hdr-fae6409a34fdce30979d6f909d27947e.bptc.ctex"
+path.astc="res://.godot/imported/skybox-dawn-285-4096.hdr-fae6409a34fdce30979d6f909d27947e.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://shader/skybox-dawn-285-4096.hdr"
-dest_files=["res://.godot/imported/skybox-dawn-285-4096.hdr-fae6409a34fdce30979d6f909d27947e.bptc.ctex"]
+dest_files=["res://.godot/imported/skybox-dawn-285-4096.hdr-fae6409a34fdce30979d6f909d27947e.bptc.ctex", "res://.godot/imported/skybox-dawn-285-4096.hdr-fae6409a34fdce30979d6f909d27947e.astc.ctex"]
 
 [params]
 
