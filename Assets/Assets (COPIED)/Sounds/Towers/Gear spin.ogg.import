@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cd4mfp0kstsn"
+path="res://.godot/imported/Gear spin.ogg-085650f40aab17fd8c6837f91ab9fcdb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Assets (COPIED)/Sounds/Towers/Gear spin.ogg"
+dest_files=["res://.godot/imported/Gear spin.ogg-085650f40aab17fd8c6837f91ab9fcdb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c3lbe1ac33qrf"
+path="res://.godot/imported/wind.ogg-7d246267659a0ed57d27e7854eeaaa9e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Assets (COPIED)/Sounds/Environment/wind.ogg"
+dest_files=["res://.godot/imported/wind.ogg-7d246267659a0ed57d27e7854eeaaa9e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

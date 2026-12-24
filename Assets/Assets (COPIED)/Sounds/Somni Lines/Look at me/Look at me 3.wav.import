@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cb5p3xd1ty5kn"
+path="res://.godot/imported/Look at me 3.wav-856cdfef63b74a8164052f169e87d0bf.sample"
+
+[deps]
+
+source_file="res://Assets/Assets (COPIED)/Sounds/Somni Lines/Look at me/Look at me 3.wav"
+dest_files=["res://.godot/imported/Look at me 3.wav-856cdfef63b74a8164052f169e87d0bf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

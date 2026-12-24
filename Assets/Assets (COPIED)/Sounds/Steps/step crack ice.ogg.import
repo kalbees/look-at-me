@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b1a05laevsfov"
+path="res://.godot/imported/step crack ice.ogg-2b032b6d64826ed6d93603673b7e38bb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Assets (COPIED)/Sounds/Steps/step crack ice.ogg"
+dest_files=["res://.godot/imported/step crack ice.ogg-2b032b6d64826ed6d93603673b7e38bb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
