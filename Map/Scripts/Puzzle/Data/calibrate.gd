@@ -19,6 +19,9 @@ func _ready() -> void:
 	for i in range(towers.size()):
 		towers[i].tower_number = i
 	
+	if not towers.is_empty():
+		curr_tower = towers[0]
+	
 	check_all_calibrated.call_deferred()
 
 func on_clicked() -> void:

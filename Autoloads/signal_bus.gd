@@ -30,3 +30,10 @@ signal change_replay_time(min, max)
 signal thought(message)
 signal change_somni_ambient
 signal change_wind_ambient
+signal decrease_insanity
+signal progress_changed
+signal game_completed
+signal start_moon_event
+signal change_player_movement(speed)
+signal change_lake_color
+signal change_lake_cracked
