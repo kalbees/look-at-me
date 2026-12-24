@@ -364,6 +364,7 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0
 shape = SubResource("CylinderShape3D_yf5fn")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Radar/Button/Calibrate" unique_id=1155543381]
+bus = &"SFX"
 
 [node name="Cube_001" type="MeshInstance3D" parent="Radar" unique_id=1154041267]
 mesh = SubResource("ArrayMesh_7rf65")
@@ -389,6 +390,7 @@ metadata/_custom_type_script = "uid://chuehxd7il2ix"
 shape = SubResource("CylinderShape3D_g4v7s")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Radar/Dial/Dial" unique_id=652822844]
+bus = &"SFX"
 
 [node name="Light_002" type="MeshInstance3D" parent="Radar" unique_id=152520273]
 transform = Transform3D(0.009014614, 0, 0, 0, 0.02176765, 0, 0, 0, 0.02176765, 0.83506113, -0.8810745, -0.2709319)

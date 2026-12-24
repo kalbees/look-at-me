@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://da2b07scwigae"]
 
 [ext_resource type="Script" uid="uid://d22wtrhadoc2m" path="res://Map/Scripts/Puzzle/Data/send_button.gd" id="1_fmsqg"]
-[ext_resource type="AudioStream" uid="uid://bgouum8axwv3q" path="res://Assets/Assets (COPIED)/Sounds/Data/select.ogg" id="2_omrqk"]
-[ext_resource type="Texture2D" uid="uid://ce02d3iayg1nr" path="res://Assets/Assets (COPIED)/Textures/send_data.png" id="2_y6mk1"]
+[ext_resource type="AudioStream" uid="uid://bgouum8axwv3q" path="res://Assets/Sounds/Data/select.ogg" id="2_omrqk"]
+[ext_resource type="Texture2D" uid="uid://ce02d3iayg1nr" path="res://Assets/Textures/send_data.png" id="2_y6mk1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.18, 0.555, 1.06)
@@ -32,3 +32,4 @@ shape = SubResource("BoxShape3D_g4v7s")
 mesh = SubResource("PlaneMesh_yf5fn")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1041471966]
+bus = &"SFX"

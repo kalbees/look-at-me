@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://r6k666jb8tc"]
 
 [ext_resource type="Script" uid="uid://c0ne3ypql1oog" path="res://Player/Scripts/player.gd" id="1_i823h"]
-[ext_resource type="AudioStream" uid="uid://1qu47akvkgcn" path="res://Assets/Assets (COPIED)/Sounds/Steps/wood step.ogg" id="2_2hb64"]
+[ext_resource type="AudioStream" uid="uid://1qu47akvkgcn" path="res://Assets/Sounds/Steps/wood step.ogg" id="2_2hb64"]
 [ext_resource type="Script" uid="uid://ce38stduoj4ca" path="res://Player/Scripts/whispers.gd" id="2_vov0p"]
-[ext_resource type="Texture2D" uid="uid://b2mvgsx7bgukq" path="res://Assets/Assets (COPIED)/Textures/sedi_shadow.png" id="3_52sos"]
-[ext_resource type="AudioStream" uid="uid://b1a05laevsfov" path="res://Assets/Assets (COPIED)/Sounds/Steps/step crack ice.ogg" id="3_qsune"]
-[ext_resource type="Texture2D" uid="uid://cajsj5yhue5je" path="res://Assets/Assets (COPIED)/Textures/sedi_shadow2.png" id="4_bw35f"]
-[ext_resource type="Texture2D" uid="uid://n7y7xmn2kka4" path="res://Assets/Assets (COPIED)/Textures/sedi_shadow3.png" id="5_xwb2w"]
-[ext_resource type="AudioStream" uid="uid://d35fnw0tqn3gf" path="res://Assets/Assets (COPIED)/Sounds/Steps/snow step.ogg" id="6_xwb2w"]
+[ext_resource type="Texture2D" uid="uid://b2mvgsx7bgukq" path="res://Assets/Textures/sedi_shadow.png" id="3_52sos"]
+[ext_resource type="AudioStream" uid="uid://b1a05laevsfov" path="res://Assets/Sounds/Steps/step crack ice.ogg" id="3_qsune"]
+[ext_resource type="Texture2D" uid="uid://cajsj5yhue5je" path="res://Assets/Textures/sedi_shadow2.png" id="4_bw35f"]
+[ext_resource type="Texture2D" uid="uid://n7y7xmn2kka4" path="res://Assets/Textures/sedi_shadow3.png" id="5_xwb2w"]
+[ext_resource type="AudioStream" uid="uid://d35fnw0tqn3gf" path="res://Assets/Sounds/Steps/snow step.ogg" id="6_xwb2w"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xwb2w"]
 random_pitch = 1.0625274
@@ -153,6 +153,7 @@ omni_attenuation = 4.0
 
 [node name="Footsteps" type="AudioStreamPlayer3D" parent="." unique_id=1276948897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0028601, 0)
+bus = &"SFX"
 
 [node name="MaterialRay" type="RayCast3D" parent="." unique_id=573434294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.81203985, 0)

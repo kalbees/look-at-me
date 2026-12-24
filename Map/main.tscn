@@ -233,9 +233,15 @@ transform = Transform3D(-1.5096251e-08, 0, -0.34536198, 0, 0.34536198, 0, 0.3453
 [node name="Computer Screen" parent="Cabin/Data2/computer" parent_id_path=PackedInt32Array(1671803215, 39933005) index="1" unique_id=716382118]
 surface_material_override/0 = null
 
+[node name="AudioStreamPlayer3D" parent="Cabin/Data2/Radar/Button/Calibrate" parent_id_path=PackedInt32Array(1671803215, 2127306304) index="1" unique_id=1155543381]
+bus = &"SFX"
+
 [node name="Dial" parent="Cabin/Data2/Radar/Dial" parent_id_path=PackedInt32Array(1671803215, 236310430) index="0" unique_id=490110781 node_paths=PackedStringArray("towers", "calibrate")]
 towers = [NodePath("../../Screen/TowerEntry4"), NodePath("../../Screen/TowerEntry2"), NodePath("../../Screen/TowerEntry"), NodePath("../../Screen/TowerEntry3"), NodePath("../../Screen/TowerEntry5")]
 calibrate = NodePath("../../Button/Calibrate")
+
+[node name="AudioStreamPlayer3D" parent="Cabin/Data2/Radar/Dial/Dial" index="1" unique_id=652822844]
+bus = &"SFX"
 
 [node name="Screen" parent="Cabin/Data2/Radar" parent_id_path=PackedInt32Array(1671803215, 1136335024) index="4" unique_id=1870786126]
 surface_material_override/0 = null
@@ -284,6 +290,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.575325, 32.898376, 15.4353
 stream = ExtResource("29_4iyt5")
 autoplay = true
 max_distance = 300.0
+bus = &"SFX"
 attenuation_filter_cutoff_hz = 20500.0
 script = ExtResource("35_o84vp")
 wind = ExtResource("29_4iyt5")
@@ -295,6 +302,7 @@ billboard = 1
 texture = ExtResource("32_ptf1r")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Moon" unique_id=199034926]
+bus = &"SFX"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=90235749]
 transform = Transform3D(0.43814248, 0.8339059, -0.3356071, -0.30352774, -0.2141758, -0.9284394, -0.84611005, 0.5086549, 0.15927404, 76.91623, 113.73293, -50.2901)

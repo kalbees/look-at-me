@@ -101,6 +101,7 @@ shape = SubResource("CylinderShape3D_yf5fn")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Gear" parent_id_path=PackedInt32Array(1386799856) index="1" unique_id=489000769]
 stream = ExtResource("3_w65rr")
+bus = &"SFX"
 
 [node name="Lever" type="Area3D" parent="Lever" parent_id_path=PackedInt32Array(888349120) index="0" unique_id=1546869329 node_paths=PackedStringArray("mesh", "audio_stream")]
 script = ExtResource("3_66hbc")
@@ -115,6 +116,7 @@ shape = SubResource("BoxShape3D_57qmd")
 debug_color = Color(0.9098039, 0, 0.73333335, 1)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Lever/Lever" index="1" unique_id=657068141]
+bus = &"SFX"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Orb" parent_id_path=PackedInt32Array(1381171959) index="0" unique_id=498396681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.490174, 0)
@@ -141,6 +143,7 @@ shape = SubResource("BoxShape3D_g4v7s")
 debug_color = Color(0.98805875, 0, 0.301016, 1)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Panel" parent_id_path=PackedInt32Array(692348320) index="1" unique_id=247810063]
+bus = &"SFX"
 
 [node name="Screw" type="Area3D" parent="Screw 1" parent_id_path=PackedInt32Array(488838288) index="0" unique_id=1673096309 node_paths=PackedStringArray("mesh", "tower_panel", "audio_stream")]
 script = ExtResource("5_7agui")
@@ -155,6 +158,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 shape = SubResource("CylinderShape3D_g4v7s")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Screw 1" parent_id_path=PackedInt32Array(488838288) index="1" unique_id=1450368183]
+bus = &"SFX"
 
 [node name="Screw" type="Area3D" parent="Screw 2" parent_id_path=PackedInt32Array(49067763) index="0" unique_id=1494167375 node_paths=PackedStringArray("mesh", "tower_panel", "audio_stream")]
 script = ExtResource("5_7agui")
@@ -169,6 +173,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0
 shape = SubResource("CylinderShape3D_g4v7s")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Screw 2" parent_id_path=PackedInt32Array(49067763) index="1" unique_id=1626562858]
+bus = &"SFX"
 
 [node name="Screw" type="Area3D" parent="Screw 3" parent_id_path=PackedInt32Array(463427518) index="0" unique_id=652886016 node_paths=PackedStringArray("mesh", "tower_panel", "audio_stream")]
 script = ExtResource("5_7agui")
@@ -183,6 +188,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.00
 shape = SubResource("CylinderShape3D_g4v7s")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Screw 3" parent_id_path=PackedInt32Array(463427518) index="1" unique_id=1220871921]
+bus = &"SFX"
 
 [node name="Screw" type="Area3D" parent="Screw 4" parent_id_path=PackedInt32Array(143670879) index="0" unique_id=1652777828 node_paths=PackedStringArray("mesh", "tower_panel", "audio_stream")]
 script = ExtResource("5_7agui")
@@ -197,6 +203,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0
 shape = SubResource("CylinderShape3D_g4v7s")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Screw 4" parent_id_path=PackedInt32Array(143670879) index="1" unique_id=1769358171]
+bus = &"SFX"
 
 [node name="Tower" parent="." index="9" unique_id=101318453 node_paths=PackedStringArray("audio_stream")]
 script = ExtResource("5_pvohj")
@@ -204,6 +211,7 @@ tower = ExtResource("6_03ylo")
 audio_stream = NodePath("AudioStreamPlayer3D")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Tower" index="0" unique_id=829470653]
+bus = &"SFX"
 
 [node name="Wire" type="Area3D" parent="Wire 1" parent_id_path=PackedInt32Array(1677277196) index="0" unique_id=926852329 node_paths=PackedStringArray("broken_wire", "fixed_wire", "audio_stream")]
 script = ExtResource("7_7agui")
@@ -219,6 +227,7 @@ shape = SubResource("BoxShape3D_yf5fn")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Wire 1" parent_id_path=PackedInt32Array(1677277196) index="1" unique_id=1147411196]
+bus = &"SFX"
 
 [node name="Wire" type="Area3D" parent="Wire 2" parent_id_path=PackedInt32Array(1458046230) index="0" unique_id=2285002 node_paths=PackedStringArray("broken_wire", "fixed_wire", "audio_stream")]
 script = ExtResource("7_7agui")
@@ -234,6 +243,7 @@ shape = SubResource("BoxShape3D_yf5fn")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Wire 2" parent_id_path=PackedInt32Array(1458046230) index="1" unique_id=101439994]
+bus = &"SFX"
 
 [node name="Wire" type="Area3D" parent="Wire 3" parent_id_path=PackedInt32Array(1916429515) index="0" unique_id=1776676880 node_paths=PackedStringArray("broken_wire", "fixed_wire", "audio_stream")]
 script = ExtResource("7_7agui")
@@ -249,6 +259,7 @@ shape = SubResource("BoxShape3D_yf5fn")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Wire 3" parent_id_path=PackedInt32Array(1916429515) index="1" unique_id=1253394244]
+bus = &"SFX"
 
 [node name="Wire broken 1" parent="." index="13" unique_id=23830701]
 visible = false
@@ -315,6 +326,7 @@ shape = SubResource("CylinderShape3D_fcnqv")
 debug_color = Color(0.1031192, 0.64755267, 0, 1)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Gear2" index="2" unique_id=1904389122]
+bus = &"SFX"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="20" unique_id=1845033415]
 
