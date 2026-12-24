@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnh8bmam0hdcp"
 path.s3tc="res://.godot/imported/Screw 1_Screw.png-3939dfe9f691c1459e2a227811c0d31d.s3tc.ctex"
+path.etc2="res://.godot/imported/Screw 1_Screw.png-3939dfe9f691c1459e2a227811c0d31d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Models/Towers/Screw 1_Screw.png"
-dest_files=["res://.godot/imported/Screw 1_Screw.png-3939dfe9f691c1459e2a227811c0d31d.s3tc.ctex"]
+dest_files=["res://.godot/imported/Screw 1_Screw.png-3939dfe9f691c1459e2a227811c0d31d.s3tc.ctex", "res://.godot/imported/Screw 1_Screw.png-3939dfe9f691c1459e2a227811c0d31d.etc2.ctex"]
 
 [params]
 

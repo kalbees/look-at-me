@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cthjjpvc78xyf"
+path="res://.godot/imported/Screw.ogg-48a09ff843e6225e5b3eeba803f9a6aa.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Assets (COPIED)/Sounds/Towers/Screw.ogg"
+dest_files=["res://.godot/imported/Screw.ogg-48a09ff843e6225e5b3eeba803f9a6aa.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

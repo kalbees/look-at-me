@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcjgsdi7uobya"
 path.s3tc="res://.godot/imported/Radar_Dial.png-735739cc15874a35c14088bc6f5e2cb2.s3tc.ctex"
+path.etc2="res://.godot/imported/Radar_Dial.png-735739cc15874a35c14088bc6f5e2cb2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Models/Data/Radar_Dial.png"
-dest_files=["res://.godot/imported/Radar_Dial.png-735739cc15874a35c14088bc6f5e2cb2.s3tc.ctex"]
+dest_files=["res://.godot/imported/Radar_Dial.png-735739cc15874a35c14088bc6f5e2cb2.s3tc.ctex", "res://.godot/imported/Radar_Dial.png-735739cc15874a35c14088bc6f5e2cb2.etc2.ctex"]
 
 [params]
 

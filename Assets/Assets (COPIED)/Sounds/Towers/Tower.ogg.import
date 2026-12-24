@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ba743xi7gkexf"
+path="res://.godot/imported/Tower.ogg-fe4393c2e29841e4728e1e83911371dc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Assets (COPIED)/Sounds/Towers/Tower.ogg"
+dest_files=["res://.godot/imported/Tower.ogg-fe4393c2e29841e4728e1e83911371dc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
