@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d1n78yj1h7rme" path="res://Map/Scripts/Puzzle/Data/monitor.gd" id="1_6l8u2"]
 [ext_resource type="Texture2D" uid="uid://e6k2mb8oeqi3" path="res://Assets/Textures/sedi map.png" id="2_ajvdo"]
 [ext_resource type="PackedScene" uid="uid://6cdincpfojqk" path="res://Assets/Scenes/readings.tscn" id="3_0rlnr"]
-[ext_resource type="Texture2D" uid="uid://bcjgsdi7uobya" path="res://Assets/Models/Data/Radar_Dial.png" id="3_18kq5"]
+[ext_resource type="Texture2D" uid="uid://bcjgsdi7uobya" path="res://Assets/Models/Models/Data/Radar_Dial.png" id="3_18kq5"]
 [ext_resource type="Texture2D" uid="uid://dgpteuwa28af7" path="res://Assets/Textures/data_sent.png" id="3_wlpsy"]
 [ext_resource type="PackedScene" uid="uid://da2b07scwigae" path="res://Assets/Scenes/data_button.tscn" id="4_0poun"]
 [ext_resource type="Script" uid="uid://chuehxd7il2ix" path="res://Map/Scripts/Puzzle/Data/dial.gd" id="4_57rm8"]
@@ -344,13 +344,13 @@ area_range = 0.45
 area_size = Vector2(1.405, 1)
 
 [node name="Radar" type="Node3D" parent="." unique_id=1136335024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0665412)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04286635, -2.0665412)
 
 [node name="Button" type="MeshInstance3D" parent="Radar" unique_id=1764054880]
 transform = Transform3D(0.014967321, 0, 0, 0, 0.036141694, 0, 0, 0, 0.036141694, 0.83506113, -0.8810745, 0.664082)
 mesh = SubResource("ArrayMesh_n7jod")
 
-[node name="Calibrate" type="Area3D" parent="Radar/Button" unique_id=506060786 node_paths=PackedStringArray("mesh", "audio_stream", "towers")]
+[node name="Calibrate" type="Area3D" parent="Radar/Button" unique_id=2127306304 node_paths=PackedStringArray("mesh", "audio_stream", "towers")]
 collision_layer = 8
 script = ExtResource("4_ajvdo")
 mesh = NodePath("..")
@@ -372,16 +372,15 @@ mesh = SubResource("ArrayMesh_7rf65")
 transform = Transform3D(0, 0.05922315, 0, -0.05922315, 0, 0, 0, 0, 0.05922315, 0.82094234, -0.8710693, 0.82050043)
 mesh = SubResource("ArrayMesh_qre0m")
 
-[node name="Dial" type="Area3D" parent="Radar/Dial" unique_id=490110781 node_paths=PackedStringArray("towers", "audio_stream", "calibrate", "rotating_pivot")]
+[node name="Dial" type="Area3D" parent="Radar/Dial" unique_id=490110781 node_paths=PackedStringArray("towers", "audio_stream", "rotating_pivot")]
 transform = Transform3D(-0.99716157, 0, 0.07529032, 0, 0.99999994, 0, -0.07529032, 0, -0.99716157, 0, 0, 0)
 collision_layer = 8
 script = ExtResource("4_57rm8")
 min_angle = -135.0
 max_angle = 135.0
-towers = [NodePath("../../Screen/TowerEntry4"), NodePath("../../Screen/TowerEntry2"), NodePath("../../Screen/TowerEntry"), NodePath("../../Screen/TowerEntry3"), NodePath("../../Screen/TowerEntry5")]
+towers = [null, null, null, null, null]
 audio_stream = NodePath("AudioStreamPlayer3D")
 dial = ExtResource("7_tqggm")
-calibrate = NodePath("../../Button/Calibrate")
 rotation_sensitivity = 0.3
 rotating_pivot = NodePath("..")
 metadata/_custom_type_script = "uid://chuehxd7il2ix"

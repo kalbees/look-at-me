@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://djraongwq3cut"
 path.s3tc="res://.godot/imported/Desk_Table.png-be026279281913795905ae1d242126b3.s3tc.ctex"
+path.etc2="res://.godot/imported/Desk_Table.png-be026279281913795905ae1d242126b3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Models/Cabin/Desk_Table.png"
-dest_files=["res://.godot/imported/Desk_Table.png-be026279281913795905ae1d242126b3.s3tc.ctex"]
+dest_files=["res://.godot/imported/Desk_Table.png-be026279281913795905ae1d242126b3.s3tc.ctex", "res://.godot/imported/Desk_Table.png-be026279281913795905ae1d242126b3.etc2.ctex"]
 
 [params]
 
