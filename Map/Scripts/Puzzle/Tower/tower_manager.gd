@@ -71,6 +71,7 @@ func check_solution() -> void:
 
 	is_solved = true
 	SignalBus.puzzle_solved.emit(puzzle)
+	SignalBus.decrease_insanity.emit()
 
 func check_solution_validity() -> bool:
 	if not panel.solved:

@@ -30,5 +30,4 @@ func check_solution_validity() -> bool:
 		return false
 
 	# Everything has been satisfied 
-	SignalBus.puzzle_solved.emit(self)
 	return true

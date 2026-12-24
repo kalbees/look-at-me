@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://e6k2mb8oeqi3"
 path.s3tc="res://.godot/imported/sedi map.png-e37a74c7efd32ee76e2f8244c6aacdc6.s3tc.ctex"
+path.etc2="res://.godot/imported/sedi map.png-e37a74c7efd32ee76e2f8244c6aacdc6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/sedi map.png"
-dest_files=["res://.godot/imported/sedi map.png-e37a74c7efd32ee76e2f8244c6aacdc6.s3tc.ctex"]
+dest_files=["res://.godot/imported/sedi map.png-e37a74c7efd32ee76e2f8244c6aacdc6.s3tc.ctex", "res://.godot/imported/sedi map.png-e37a74c7efd32ee76e2f8244c6aacdc6.etc2.ctex"]
 
 [params]
 

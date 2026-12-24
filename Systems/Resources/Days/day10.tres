@@ -1,10 +1,55 @@
 [gd_resource type="Resource" script_class="DayEvents" format=3 uid="uid://cu3yymu7xad7f"]
 
+[ext_resource type="AudioStream" uid="uid://c1bvi5141jgm4" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 1.wav" id="1_h3qpc"]
 [ext_resource type="Script" uid="uid://cwfq274hrxpfs" path="res://Systems/Resources/day_events.gd" id="1_wc8ga"]
+[ext_resource type="AudioStream" uid="uid://csmma7e68ic1j" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 2.wav" id="2_b0yaw"]
+[ext_resource type="AudioStream" uid="uid://konanc7mw86o" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 3.wav" id="3_46pei"]
+[ext_resource type="AudioStream" uid="uid://08gh4l2q65n2" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 4.wav" id="4_xvqqf"]
+[ext_resource type="AudioStream" uid="uid://vw84xu2kboqs" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 5.wav" id="5_vutj1"]
+[ext_resource type="AudioStream" uid="uid://it6o2vfk7mjg" path="res://Assets/Sounds/Somni Lines/Hey/Hey 1.wav" id="6_ue5i5"]
+[ext_resource type="AudioStream" uid="uid://c84tn0iq3jouh" path="res://Assets/Sounds/Somni Lines/Hey/Hey 2.wav" id="7_io0aj"]
+[ext_resource type="AudioStream" uid="uid://cr0iwxcj8jvue" path="res://Assets/Sounds/Somni Lines/Hey/Hey 3.wav" id="8_j8qiw"]
+[ext_resource type="AudioStream" uid="uid://bm3tlwhjhogso" path="res://Assets/Sounds/Somni Lines/Hey/Hey 4.wav" id="9_vr6al"]
+[ext_resource type="AudioStream" uid="uid://chn4vsfb5jtvf" path="res://Assets/Sounds/Somni Lines/Hey/Hey 5.wav" id="10_1f1f1"]
+[ext_resource type="AudioStream" uid="uid://dkti47i41rgj5" path="res://Assets/Sounds/Somni Lines/Hey/Hey 6.wav" id="11_gcxyl"]
+[ext_resource type="AudioStream" uid="uid://cwbggu7k3jo87" path="res://Assets/Sounds/Somni Lines/Hey/Hey 7.wav" id="12_kb77e"]
+[ext_resource type="AudioStream" uid="uid://dthjfe0qs275e" path="res://Assets/Sounds/Somni Lines/Hey/Hey 8.wav" id="13_ytp0i"]
+[ext_resource type="AudioStream" uid="uid://cojxacwkyxi5d" path="res://Assets/Sounds/Somni Lines/Hi/Hi 1.wav" id="14_el5ve"]
+[ext_resource type="AudioStream" uid="uid://b4fd324d4ciw2" path="res://Assets/Sounds/Somni Lines/Hi/Hi 2.wav" id="15_torcs"]
+[ext_resource type="AudioStream" uid="uid://bf4msqbuwlj07" path="res://Assets/Sounds/Somni Lines/Hi/Hi 3.wav" id="16_ut26r"]
+[ext_resource type="AudioStream" uid="uid://cwg2rh24r2etv" path="res://Assets/Sounds/Somni Lines/Hi/Hi 4.wav" id="17_r85t6"]
+[ext_resource type="AudioStream" uid="uid://caxst6dlnxxtu" path="res://Assets/Sounds/Somni Lines/Hi/Hi 5.wav" id="18_bs5ob"]
+[ext_resource type="AudioStream" uid="uid://bsl0uvyhi28rg" path="res://Assets/Sounds/Somni Lines/Hi/Hi 6.wav" id="19_jfhl2"]
+[ext_resource type="AudioStream" uid="uid://dsokcuo218swt" path="res://Assets/Sounds/Somni Lines/Hi/Hi 7.wav" id="20_br36s"]
+[ext_resource type="AudioStream" uid="uid://ck8nw5ibuck4y" path="res://Assets/Sounds/Somni Lines/Hi/Hi 8.wav" id="21_2lxeu"]
+[ext_resource type="AudioStream" uid="uid://bdirfroes16u5" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 1.wav" id="22_klit2"]
+[ext_resource type="AudioStream" uid="uid://bjqqs0xskvig7" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 2.wav" id="23_oxtf6"]
+[ext_resource type="AudioStream" uid="uid://cb5p3xd1ty5kn" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 3.wav" id="24_pebx6"]
+[ext_resource type="AudioStream" uid="uid://cjawwu5ouvsss" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 4.wav" id="25_eslui"]
+[ext_resource type="AudioStream" uid="uid://vhh7d0muuyp6" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 5.wav" id="26_awuub"]
+[ext_resource type="AudioStream" uid="uid://qjx335bdvce3" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 6.wav" id="27_jc0iw"]
+[ext_resource type="AudioStream" uid="uid://d21omx6b6p7ju" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 7.wav" id="28_apj7i"]
+[ext_resource type="AudioStream" uid="uid://dluw7v65rugyb" path="res://Assets/Sounds/Somni Lines/Look at me/Look at me 8.wav" id="29_qs6ky"]
+[ext_resource type="AudioStream" uid="uid://drytmasergtw1" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 1.wav" id="30_4d5ii"]
+[ext_resource type="AudioStream" uid="uid://bi6y20f5xfl6l" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 2.wav" id="31_30bvg"]
+[ext_resource type="AudioStream" uid="uid://bv73bcn7nlenb" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 3.wav" id="32_jva58"]
+[ext_resource type="AudioStream" uid="uid://c5nfmrrnp15ww" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 4.wav" id="33_dbrau"]
+[ext_resource type="AudioStream" uid="uid://7w2efqm800e6" path="res://Assets/Sounds/Somni Lines/The lake/The Lake 5.wav" id="34_c6wdi"]
+[ext_resource type="AudioStream" uid="uid://5nlnisdp1qf6" path="res://Assets/Sounds/Somni Lines/The lake/The lake 6.wav" id="35_abpx1"]
+[ext_resource type="AudioStream" uid="uid://yo4paxu63j5k" path="res://Assets/Sounds/Somni Lines/The lake/The lake 7.wav" id="36_dpt3c"]
+[ext_resource type="AudioStream" uid="uid://es6ojvexq8d1" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 6.wav" id="37_eadnt"]
+[ext_resource type="AudioStream" uid="uid://crd7r7by7scmu" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 7.wav" id="38_i2h31"]
+[ext_resource type="AudioStream" uid="uid://hgyj2osvdn3p" path="res://Assets/Sounds/Somni Lines/The lake/The lake 8.wav" id="39_etm00"]
+[ext_resource type="AudioStream" uid="uid://dtoim2jwche7w" path="res://Assets/Sounds/Somni Lines/The lake/The lake 9.wav" id="40_jmumu"]
+[ext_resource type="AudioStream" uid="uid://ekjsng20syoj" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 8.wav" id="41_dhqe7"]
+[ext_resource type="AudioStream" uid="uid://ci33axnndgslu" path="res://Assets/Sounds/Somni Lines/Come to the lake/Come to the lake 9.wav" id="42_c1673"]
 
 [resource]
 script = ExtResource("1_wc8ga")
 day_num = 10
+has_somni_audio = true
+audio_pool = Array[AudioStream]([ExtResource("1_h3qpc"), ExtResource("2_b0yaw"), ExtResource("3_46pei"), ExtResource("4_xvqqf"), ExtResource("5_vutj1"), ExtResource("6_ue5i5"), ExtResource("7_io0aj"), ExtResource("8_j8qiw"), ExtResource("9_vr6al"), ExtResource("10_1f1f1"), ExtResource("11_gcxyl"), ExtResource("12_kb77e"), ExtResource("13_ytp0i"), ExtResource("14_el5ve"), ExtResource("15_torcs"), ExtResource("16_ut26r"), ExtResource("17_r85t6"), ExtResource("18_bs5ob"), ExtResource("19_jfhl2"), ExtResource("20_br36s"), ExtResource("21_2lxeu"), ExtResource("22_klit2"), ExtResource("23_oxtf6"), ExtResource("24_pebx6"), ExtResource("25_eslui"), ExtResource("26_awuub"), ExtResource("27_jc0iw"), ExtResource("28_apj7i"), ExtResource("29_qs6ky"), ExtResource("30_4d5ii"), ExtResource("31_30bvg"), ExtResource("32_jva58"), ExtResource("33_dbrau"), ExtResource("34_c6wdi"), ExtResource("35_abpx1"), ExtResource("36_dpt3c"), ExtResource("37_eadnt"), ExtResource("38_i2h31"), ExtResource("39_etm00"), ExtResource("40_jmumu"), ExtResource("41_dhqe7"), ExtResource("42_c1673")])
+somni_present = true
 hallucinations = true
 lake_time = true
 metadata/_custom_type_script = "uid://cwfq274hrxpfs"

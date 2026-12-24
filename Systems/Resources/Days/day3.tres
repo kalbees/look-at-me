@@ -21,6 +21,7 @@
 [resource]
 script = ExtResource("1_ttcgd")
 day_num = 3
-tower_repaired_statuses = Array[bool]([true, false, false, false, false])
+has_somni_audio = true
 audio_pool = Array[AudioStream]([ExtResource("1_uerj6"), ExtResource("2_o2uij"), ExtResource("3_n2s22"), ExtResource("4_25j18"), ExtResource("5_r1yg7"), ExtResource("6_f5q2t"), ExtResource("7_4n4i3"), ExtResource("8_0xn1s"), ExtResource("9_asqvd"), ExtResource("10_js0es"), ExtResource("11_1cw0h"), ExtResource("12_8mun2"), ExtResource("13_cujv3"), ExtResource("14_vbfu8"), ExtResource("15_03cn2"), ExtResource("16_ci70w")])
+audio_frequency_level = 1
 metadata/_custom_type_script = "uid://cwfq274hrxpfs"

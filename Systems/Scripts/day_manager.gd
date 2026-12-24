@@ -6,6 +6,7 @@ var towers: Array[TowerManager]
 var other_puzzles: Array[PuzzleManager]
 var somni: Node3D
 var scary_audio: AudioStreamPlayer
+var moon_event_pending: bool = false
 
 var active_puzzles: Array[PuzzleInteractionArea]
 var completed_puzzles: Array[PuzzleInteractionArea] = []
@@ -13,6 +14,8 @@ var can_end_day: bool
 var transitioning: bool = false
 var day_ready: bool = false
 var day_scene: Node
+var can_fix_sanity: bool
+var lake_time: bool = false 
 var scene_generation: int = 0
 var curr_intensity: HallucinationIntensity = HallucinationIntensity.NONE
 var curr_frequency: WhisperFrequency = WhisperFrequency.NONE
@@ -21,10 +24,11 @@ enum HallucinationIntensity { NONE, LIGHT, MEDIUM, HEAVY, FULL }
 enum WhisperFrequency { NONE, SPARSE, SOME, OFTEN, PERVASIVE }
 
 func _ready() -> void:
+	add_to_group("day_manager")
 	SignalBus.puzzle_solved.connect(on_puzzle_solved)
 	SignalBus.day_ended.connect(get_next_day)
 	SignalBus.day_started.connect(read_day_events)
-	SignalBus.cutscene_not_playing.connect(trigger_moon_event)
+	SignalBus.decrease_insanity.connect(make_less_insane)
 
 func register_scene(scene: Node, data: Array[DayEvents], scene_towers: Array[TowerManager], scene_puzzles: Array[PuzzleManager], scene_somni: Node3D) -> void:
 	clear_scene()
@@ -35,7 +39,7 @@ func register_scene(scene: Node, data: Array[DayEvents], scene_towers: Array[Tow
 	somni = scene_somni
 	scene.tree_exiting.connect(unregister_scene.bind(scene), CONNECT_ONE_SHOT)
 	transitioning = false
-	start_day(scene_generation)
+	start_day.call_deferred(scene_generation)
 
 func unregister_scene(scene: Node) -> void:
 	if scene == day_scene:
@@ -45,6 +49,8 @@ func clear_scene() -> void:
 	scene_generation += 1
 	day_ready = false
 	can_end_day = false
+	moon_event_pending = false
+	lake_time = false
 	active_puzzles.clear()
 	completed_puzzles.clear()
 	towers.clear()
@@ -76,10 +82,24 @@ func read_day_events(day) -> void:
 		return
 	day_ready = false
 	can_end_day = false
+	moon_event_pending = false
 	active_puzzles.clear()
 	completed_puzzles.clear()
 
-	# Register all towers; predetermined repaired towers are disabled
+	# Account for "sanity"
+	can_fix_sanity = day.can_decrement_whispers and day.can_decrement_hallucinations
+
+	# On the final day, maintenance is no longer required
+	if day.lake_time:
+		can_fix_sanity = false
+		configure_events(day)
+		day_ready = true
+		lake_time = true 
+		SignalBus.progress_changed.emit()
+		show_lake_thoughts.call_deferred(scene_generation)
+		return
+
+	# Everything active because time
 	for tower in towers:
 		active_puzzles.append(tower.puzzle)
 		# if not day.tower_repaired_statuses[i]:
@@ -104,15 +124,20 @@ func read_day_events(day) -> void:
 
 	# Account for other puzzles that completed before registration
 	for manager in other_puzzles:
+		manager.check_solution()
 		if manager.is_solved:
 			on_puzzle_solved(manager.puzzle)
 
 	# Handle visual/audio effects
 	configure_events(day)
 	day_ready = true
+	SignalBus.progress_changed.emit()
 	check_day_completion.call_deferred()
 
 func on_puzzle_solved(puzzle) -> void:
+	if not is_instance_valid(puzzle) or not puzzle is PuzzleInteractionArea:
+		return
+
 	if puzzle not in active_puzzles:
 		return
 
@@ -121,11 +146,12 @@ func on_puzzle_solved(puzzle) -> void:
 
 	completed_puzzles.append(puzzle)
 	active_puzzles.erase(puzzle)
+	SignalBus.progress_changed.emit()
 
 	check_day_completion()
 
 func check_day_completion() -> void:
-	if not day_ready or can_end_day:
+	if lake_time or not day_ready or can_end_day:
 		return
 
 	if active_puzzles.size() == 0:
@@ -133,11 +159,12 @@ func check_day_completion() -> void:
 		SignalBus.all_puzzles_complete.emit()
 
 func get_next_day(day) -> void:
-	if not day_ready or not can_end_day or transitioning or day != current_day or not is_instance_valid(day_scene):
+	if lake_time or not day_ready or not can_end_day or transitioning or day != current_day or not is_instance_valid(day_scene):
 		return
 
 	transitioning = true
 	if current_day >= day_data.size():
+		SignalBus.game_completed.emit()
 		return
 
 	reload_day.call_deferred()
@@ -149,42 +176,48 @@ func reload_day() -> void:
 	var err = get_tree().reload_current_scene()
 	if err != OK:
 		current_day -= 1
+		print("Could not reload day scene: " + str(err))
 		transitioning = false
 		SignalBus.all_puzzles_complete.emit()
 
 func configure_events(day: DayEvents) -> void:
 	if day.tutorial_present:
 		show_tutorial_intro.call_deferred(scene_generation)
+	moon_event_pending = day.moon_event
+	curr_frequency = WhisperFrequency.NONE
+	change_audio_frequency(curr_frequency)
 	if day.moon_event:
-		pass
-	if day.has_somni_audio:
+		SignalBus.start_moon_event.emit()
+	elif day.has_somni_audio:
 		SignalBus.send_somni_audio.emit(day.audio_pool)
 		curr_frequency = day.audio_frequency_level as WhisperFrequency
 		change_audio_frequency(curr_frequency)
-	if day.somni_present:
-		somni.visible = true
-	if not day.somni_present:
-		somni.visible = false 
+	if is_instance_valid(somni):
+		somni.visible = day.somni_present
 	if day.hallucinations:
 		curr_intensity = day.hallucination_level as HallucinationIntensity
 		change_hallucination_intensity(curr_intensity)
+	if day.lake_time:
+		SignalBus.change_player_movement.emit(5.0)
+		SignalBus.change_lake_cracked.emit()
 
 func trigger_hallucinations() -> void:
 	pass
 
-func make_less_insane() -> void: 
-	curr_intensity = decrease_intensity(curr_intensity as HallucinationIntensity)
-	change_hallucination_intensity(curr_intensity)
-	
-	curr_frequency = decrease_frequency(curr_frequency as WhisperFrequency)
-	change_audio_frequency(curr_frequency)
+func make_less_insane() -> void:
+	if can_fix_sanity:
+		curr_intensity = decrease_intensity(curr_intensity as HallucinationIntensity)
+		change_hallucination_intensity(curr_intensity as HallucinationIntensity)
 
-func decrease_intensity(intensity) -> int: 
-	var curr = clampi(intensity - 1, 0, 5)
+		curr_frequency = decrease_frequency(curr_frequency as WhisperFrequency)
+		change_audio_frequency(curr_frequency as WhisperFrequency)
+
+func decrease_intensity(intensity) -> int:
+	var curr = clampi(intensity - 1, 0, HallucinationIntensity.FULL)
 	return curr
 
 func decrease_frequency(frequency) -> int:
-	var curr = clampi(frequency - 1, 0, 5)
+	var curr = clampi(frequency - 1, 0, WhisperFrequency.PERVASIVE)
 	return curr
 
 func change_hallucination_intensity(intensity) -> void:
@@ -205,19 +238,36 @@ func change_audio_frequency(frequency) -> void:
 		WhisperFrequency.NONE:
 			SignalBus.change_replay_time.emit(0.0, 0.0)
 		WhisperFrequency.SPARSE:
-			SignalBus.change_replay_time.emit(10.0, 20.0)
-		WhisperFrequency.SOME:
 			SignalBus.change_replay_time.emit(15.0, 30.0)
+		WhisperFrequency.SOME:
+			SignalBus.change_replay_time.emit(10.0, 20.0)
 		WhisperFrequency.OFTEN:
 			SignalBus.change_replay_time.emit(4.0, 8.0)
 		WhisperFrequency.PERVASIVE:
 			SignalBus.change_replay_time.emit(1.0, 5.0)
 
 func trigger_moon_event() -> void:
+	if not moon_event_pending or not is_instance_valid(day_scene):
+		return
+	if current_day < 1 or current_day > day_data.size():
+		return
+	var day = day_data[current_day - 1]
+	if day == null:
+		return
+	moon_event_pending = false
 	# Cutscene over, add evil effects 
 	SignalBus.change_somni_ambient.emit()
+	SignalBus.send_somni_audio.emit(day.audio_pool)
+	curr_frequency = WhisperFrequency.PERVASIVE
+	change_audio_frequency(curr_frequency)
+	SignalBus.change_lake_color.emit()
 
 func show_tutorial_intro(generation: int) -> void:
 	if generation != scene_generation or not day_ready or can_end_day:
 		return
 	SignalBus.thought.emit("I have to do my work. I should check my notes for today.")
+
+func show_lake_thoughts(generation: int) -> void:
+	if generation != scene_generation or not day_ready or can_end_day or not lake_time:
+		return
+	SignalBus.thought.emit("[shake rate=20.0 level=5 connected=1]I have to go to the lake.[/shake]")

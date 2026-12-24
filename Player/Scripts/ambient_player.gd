@@ -1,5 +1,4 @@
 extends AudioStreamPlayer3D
-class_name AmbientPlayer
 
 @export var wind: AudioStream
 @export var somni_ambient: AudioStream
@@ -10,6 +9,8 @@ func _ready() -> void:
 
 func change_to_somni() -> void:
 	stream = somni_ambient
+	play()
 
 func change_to_wind() -> void:
 	stream = wind
+	play()
